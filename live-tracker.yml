@@ -1,0 +1,56 @@
+# .github/workflows/live-tracker.yml
+#
+# Запускает монитор Ras Laffan по расписанию и кладёт свежий data/live.json
+# обратно в репозиторий. Страница сайта читает этот файл и показывает данные.
+#
+# Куда положить: создайте в репозитории папку .github/workflows и в ней файл
+# live-tracker.yml с этим содержимым (имя файла может быть любым, расширение .yml).
+#
+# Ключи НЕ пишутся сюда. Их кладут в Settings -> Secrets and variables ->
+# Actions -> New repository secret, по одному на каждую строку из блока env.
+
+name: Live tracker
+
+on:
+  schedule:
+    # каждые 6 часов: 00:10, 06:10, 12:10, 18:10 UTC
+    - cron: "10 */6 * * *"
+  workflow_dispatch:        # кнопка "Run workflow" для ручного запуска
+
+permissions:
+  contents: write           # нужно, чтобы Action мог закоммитить live.json
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Забрать репозиторий
+        uses: actions/checkout@v4
+
+      - name: Поставить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Поставить библиотеки монитора
+        run: |
+          sudo apt-get update && sudo apt-get install -y gdal-bin libgdal-dev
+          pip install -r tracker/requirements.txt
+
+      - name: Собрать свежие данные
+        env:
+          CDSE_CLIENT_ID:     ${{ secrets.CDSE_CLIENT_ID }}
+          CDSE_CLIENT_SECRET: ${{ secrets.CDSE_CLIENT_SECRET }}
+          FIRMS_API_KEY:      ${{ secrets.FIRMS_API_KEY }}
+          AISSTREAM_API_KEY:  ${{ secrets.AISSTREAM_API_KEY }}
+        run: |
+          cd tracker
+          python bot.py json --out ../data/live.json
+
+      - name: Закоммитить результат
+        run: |
+          git config user.name  "fuels24-bot"
+          git config user.email "z@fuels24.com"
+          git add data/live.json
+          git diff --staged --quiet || git commit -m "live: refresh tracker data"
+          git push
