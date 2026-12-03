@@ -1,0 +1,1087 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#111b26; --ink2:#36485c; --muted:#6b7b8d;
+    --line:#e2e7ed; --navy:#0e2a42; --teal:#0d7b7b; --amber:#b5751a; --red:#a8372a;
+    --b1:#0d7b7b; --b2:#2f6ea8; --b3:#7a5aa6; --bx:#8a3a3a;
+    --mfg:#1d6fa8; --mro:#b5451a; --tar:#0d7b63; --pv:#7a5aa6;
+  }
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#13161a; --card:#1b1f25; --ink:#e9edf2; --ink2:#bac6d3; --muted:#8b98a7;
+    --line:#2b323b; --navy:#0b2033; --teal:#4fb3b3; --amber:#d99b3f; --red:#d9796a;
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#13161a; --card:#1b1f25; --ink:#e9edf2; --ink2:#bac6d3; --muted:#8b98a7;
+    --line:#2b323b; --navy:#0b2033; --teal:#4fb3b3; --amber:#d99b3f; --red:#d9796a;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1580px;margin:0 auto;padding:0 18px 70px}
+  header.top{background:var(--navy);color:#fff;padding:16px 18px 14px;margin:0 -18px}
+  header.top .in{max-width:1580px;margin:0 auto}
+  .kick{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#7fb5b5;margin:0 0 5px}
+  h1{font-size:21px;margin:0 0 5px;font-weight:650;line-height:1.2}
+  header.top p{margin:0;color:#c3d2df;font-size:13px;max-width:92ch}
+  .me{margin-top:10px;display:inline-block;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:9px 14px;font-size:13.5px}
+  .me b{color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:20px 0 6px}
+  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+  .kpi .n{font-size:25px;font-weight:650;color:var(--teal);line-height:1.1;font-variant-numeric:tabular-nums}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:3px}
+  h2{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);
+    margin:38px 0 10px;font-weight:700}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--ink);font-weight:650}
+  .lead{font-size:19px;line-height:1.35;font-weight:600;margin:4px 0 14px;max-width:70ch}
+  .note{background:color-mix(in srgb,var(--amber) 12%,var(--card));border-left:3px solid var(--amber);
+    border-radius:0 8px 8px 0;padding:11px 14px;margin:12px 0;font-size:13.5px;color:var(--ink2)}
+  .note b{color:var(--amber)}
+  .warn{background:color-mix(in srgb,var(--red) 12%,var(--card));border-left:3px solid var(--red);
+    border-radius:0 8px 8px 0;padding:11px 14px;margin:12px 0;font-size:13.5px;color:var(--ink2)}
+  .warn b{color:var(--red)}
+  .key{background:var(--navy);color:#e8f1f8;border-radius:11px;padding:16px 19px;margin:14px 0;font-size:14px}
+  .key b{color:#fff}
+  button{font:inherit;font-size:12.5px;padding:5px 11px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink2);border-radius:20px;cursor:pointer}
+  button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  button.act{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+  button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  a{color:var(--teal);word-break:break-word}
+  .vf{color:var(--red);font-size:10.5px;font-weight:700;letter-spacing:.04em}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;background:var(--card)}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+    background:color-mix(in srgb,var(--line) 30%,var(--card));font-weight:700;white-space:nowrap}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:11px}
+  .tw table{min-width:720px}
+  ul{margin:7px 0;padding-left:19px} li{margin:0 0 5px;color:var(--ink2);font-size:13.5px}
+  ol{margin:7px 0;padding-left:22px} ol li{margin:0 0 9px}
+  p{max-width:84ch}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+    background:color-mix(in srgb,var(--teal) 12%,var(--card));padding:1px 5px;border-radius:4px}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted)}
+
+  .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:2px;overflow-x:auto;
+    background:var(--navy);padding:0 18px;margin:0 -18px 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;background:transparent;border:none;border-bottom:3px solid transparent;
+    color:#9fb8cc;font-size:13.5px;font-weight:600;padding:10px 15px;border-radius:0;white-space:nowrap}
+  .tabs button:hover{color:#fff}
+  .tabs button.on{color:#fff;border-bottom-color:#4da3c7;background:rgba(255,255,255,.06)}
+  .panel{display:none} .panel.on{display:block}
+  .panel:not(#p-targets){max-width:1080px}
+  .panel>h2:first-child{margin-top:18px}
+
+  .ctlbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);
+    border:1px solid var(--line);border-radius:11px;padding:8px 11px;margin:12px 0 0}
+  .ctlbar button{padding:4px 10px;font-size:12px}
+  .ctlbar .cl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .ctlbar .div{width:1px;height:18px;background:var(--line);margin:0 4px}
+  .ctlbar .cnt{font-size:12px;color:var(--muted);margin-left:4px}
+  .ctlbar .sp{flex:1}
+
+  .tgrid{display:grid;grid-template-columns:272px minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+  @media(max-width:880px){.tgrid{grid-template-columns:1fr}}
+  .tcol{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    position:sticky;top:50px;max-height:calc(100vh - 64px);display:flex;flex-direction:column}
+  @media(max-width:880px){.tcol{position:static;max-height:320px}}
+  .tchead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    font-weight:700;padding:11px 14px;border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--line) 30%,var(--card))}
+  .tchead span{color:var(--teal)}
+  #tlist{overflow-y:auto;flex:1}
+  .tli{display:block;width:100%;text-align:left;background:transparent;border:none;
+    border-bottom:1px solid var(--line);border-left:3px solid transparent;border-radius:0;padding:8px 12px}
+  .tli:hover{background:color-mix(in srgb,var(--teal) 8%,var(--card))}
+  .tli.on{background:color-mix(in srgb,var(--teal) 14%,var(--card));border-left-color:var(--teal)}
+  .li-nm{font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.22}
+  .li-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:11.5px;color:var(--muted)}
+  .rcol{min-width:0}
+  .dcol{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px 18px;
+    min-width:0;margin-top:14px}
+  .dh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .dh h4{margin:0;font-size:21px;color:var(--ink);font-weight:650}
+  .dloc{font-size:13.5px;font-weight:600;color:var(--ink2)}
+  .pill{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
+    padding:2px 7px;border-radius:20px;color:#fff}
+  .t1{background:var(--b1)} .t2{background:var(--b2)} .t3{background:var(--b3)}
+  .tc{background:#4a5b6d} .tx{background:var(--bx)}
+  .fits{display:flex;gap:5px;margin:9px 0 2px;flex-wrap:wrap}
+  .f{font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;color:#fff}
+  .fm{background:var(--mfg)} .fr{background:var(--mro)} .ft{background:var(--tar)} .fv{background:var(--pv)}
+  .ev{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:2px 7px;border-radius:5px}
+  .e-own{background:color-mix(in srgb,#1a7a3c 18%,var(--card));color:#1a7a3c}
+  .e-feed{background:color-mix(in srgb,var(--amber) 20%,var(--card));color:var(--amber)}
+  .e-unver{background:color-mix(in srgb,var(--red) 16%,var(--card));color:var(--red)}
+  .e-nostand{background:color-mix(in srgb,var(--muted) 20%,var(--card));color:var(--muted)}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .e-own{color:#7fc49a}}
+  .warmbadge{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:2px 7px;border-radius:5px;background:#1a7a3c;color:#fff}
+  .fld{margin:10px 0 0;font-size:13.5px;color:var(--ink2)}
+  .fld .lb{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    display:block;margin-bottom:2px;font-weight:700}
+  .ice{background:color-mix(in srgb,var(--teal) 10%,var(--card));border-left:3px solid var(--teal);
+    border-radius:0 7px 7px 0;padding:9px 12px;margin:10px 0 0;font-size:13.5px;color:var(--ink2);font-style:italic}
+  .ask{background:color-mix(in srgb,var(--line) 25%,var(--card));border:1px dashed var(--line);
+    border-radius:8px;padding:9px 12px;margin:10px 0 0;font-size:13px;color:var(--ink2)}
+  .dem{background:color-mix(in srgb,var(--b2) 10%,var(--card));border-left:3px solid var(--b2);
+    border-radius:0 8px 8px 0;padding:11px 14px;margin:10px 0 0;font-size:13.5px;color:var(--ink2)}
+  .dem .lb,.ppl .lb,.evt .lb,.warmbox .lb{display:block;font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;font-weight:700;margin-bottom:4px}
+  .dem .lb{color:var(--b2)}
+  .evt{background:color-mix(in srgb,var(--b3) 10%,var(--card));border-left:3px solid var(--b3);
+    border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0 0;font-size:13.5px;color:var(--ink2)}
+  .evt .lb{color:var(--b3)}
+  .ppl,.warmbox{background:color-mix(in srgb,#1a7a3c 10%,var(--card));border-left:3px solid #1a7a3c;
+    border-radius:0 8px 8px 0;padding:11px 14px;margin:10px 0 0;font-size:13.5px;color:var(--ink2)}
+  .ppl .lb,.warmbox .lb{color:#1a7a3c}
+  .track{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;
+    padding-top:11px;border-top:1px dashed var(--line)}
+  .track label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  select,input[type=text]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);
+    border-radius:7px;background:var(--card);color:var(--ink)}
+  input[type=text]{flex:1;min-width:170px}
+
+  .viz{background:#1a1a19;border-radius:14px;padding:16px 14px 12px;margin:14px 0 0;
+    border:1px solid rgba(255,255,255,.10);color-scheme:dark}
+  .viz-t{color:#f0efec;font-size:15.5px;font-weight:650}
+  .viz-s{color:#c3c2b7;font-size:12.5px;margin-top:2px}
+  .viz-wrap{position:relative}
+  #radar,#sgap{width:100%;display:block;overflow:visible}
+  #radar{height:clamp(330px,60vh,620px)}
+  #sgap{height:clamp(300px,46vh,460px)}
+  #radar .blip{cursor:pointer}
+  #radar .blip:hover circle.dot,#radar .blip:focus circle.dot{stroke:#fff;stroke-width:2}
+  .tip{position:absolute;pointer-events:none;z-index:5;max-width:250px;background:#0d0d0d;
+    border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:9px 11px;color:#f0efec;
+    font-size:12.5px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .tip b{color:#fff} .tip .r{color:#c3c2b7;display:block;margin-top:3px}
+  .leg{display:flex;flex-wrap:wrap;gap:5px 14px;margin:10px 2px 0;color:#c3c2b7;font-size:11.5px;align-items:center}
+  .leg .it{display:flex;align-items:center;gap:6px}
+  .leg .sw{width:12px;height:12px;border-radius:50%;flex:none}
+  .leg .brk{flex-basis:100%;height:0}
+  .mail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:10px 0}
+  .mail .mto{font-size:15.5px;font-weight:650;color:var(--ink)}
+  .mail .mad{font-size:12.5px;color:var(--muted)}
+  .subj{font-size:13.5px;color:var(--ink2);margin:6px 0 8px}
+  .subj b{color:var(--ink)}
+  pre.body{white-space:pre-wrap;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:color-mix(in srgb,var(--line) 22%,var(--card));border:1px solid var(--line);
+    border-radius:9px;padding:12px 14px;margin:0;color:var(--ink2);overflow-x:auto}
+  .form{background:var(--navy);color:#dce9f3;border-radius:10px;padding:14px 17px;margin:12px 0;
+    font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .form b{color:#fff}
+  .form .eq{display:block;margin:8px 0;color:#fff;font-size:14px}
+  .muted{color:var(--muted)}
+  .cc2{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:1px}
+  .n2{font-size:12.5px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .em2{font-size:11.5px;color:var(--muted);word-break:break-all}
+  .kk{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .k-you{background:#0d7b7b;color:#fff}
+  .k-comp{background:color-mix(in srgb,var(--red) 18%,var(--card));color:var(--red)}
+  .k-sup{background:color-mix(in srgb,#1a7a3c 18%,var(--card));color:#1a7a3c}
+  .k-other{background:color-mix(in srgb,var(--muted) 20%,var(--card));color:var(--muted)}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .k-sup{color:#7fc49a}}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+  .tiercard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .tiercard h4{margin:0 0 3px;font-size:16px;color:var(--ink)}
+  .tiercard .lvl{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--teal);
+    font-weight:700;margin-bottom:7px}
+  .tiercard p{font-size:13.3px;margin:0;color:var(--ink2)}
+</style>
+<div style="background:#b5751a;color:#fff;padding:11px 18px;margin:0 -18px 0;font:600 13.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+SAMPLE &middot; This is a real target board, published as a work sample. The research, the ratings, the stand numbers and the backlog windows are exactly as delivered. <span style="font-weight:400">The named buyer contacts and their email addresses have been removed &mdash; those are the part clients pay for, and the people in them did not ask to appear on a public page.</span>
+</div>
+<header class="top"><div class="in">
+  <p class="kick">Fuels24 · buyer intelligence · ADIPEC 2-5 Nov 2026, ADNEC Abu Dhabi</p>
+  <h1>ADIPEC target board - Chinese manufacturers</h1>
+  <div class="me"><b>260 companies registered to China are exhibiting; 227 of them are inside the CN pavilion.</b> The buyers are not. This board is the walk from the pavilion to the people who place orders - 25 targets, every hall and stand number taken from the ADIPEC exhibitor file, every contract figure traced to a dated public source.</div>
+</div></header>
+
+<div class="wrap">
+<nav class="tabs">
+  <button data-tab="targets" class="on">Targets</button>
+  <button data-tab="brief">Brief</button>
+  <button data-tab="signal">Signal gap</button>
+  <button data-tab="backlog">Backlog windows</button>
+  <button data-tab="route">Route</button>
+  <button data-tab="bids">Bid tactics</button>
+  <button data-tab="icv">ICV &amp; route in</button>
+  <button data-tab="conference">Conference</button>
+  <button data-tab="outreach">Outreach</button>
+  <button data-tab="method">Method &amp; rating</button>
+</nav>
+
+<div class="panel on" id="p-targets">
+<div class="ctlbar">
+  <span class="cl">Tier</span>
+  <button class="on" data-f="tier" data-v="all">All</button>
+  <button data-f="tier" data-v="1">T1 priority</button>
+  <button data-f="tier" data-v="2">T2 build</button>
+  <button data-f="tier" data-v="3">T3 watch</button>
+  <button data-f="tier" data-v="s">Channel</button>
+  <button data-f="tier" data-v="x">Peers from China</button>
+  <span class="div"></span>
+  <span class="cl">Route</span>
+  <button class="on" data-f="fit" data-v="all">All</button>
+  <button data-f="fit" data-v="d">Direct AVL</button>
+  <button data-f="fit" data-v="e">EPC package</button>
+  <button data-f="fit" data-v="y">Yard / fab</button>
+  <button data-f="fit" data-v="i">ICV / JV</button>
+  <span class="div"></span>
+  <button class="act" id="csv">⧉ Copy as CSV</button>
+  <span class="cnt" id="prog"></span>
+  <span class="sp"></span>
+  <button id="reset">Clear statuses</button>
+</div>
+<div class="tgrid">
+  <aside class="tcol">
+    <div class="tchead">Targets <span id="tcount"></span></div>
+    <div id="tlist"></div>
+  </aside>
+  <div class="rcol">
+    <div class="viz">
+      <div class="viz-t" id="vizT">Targets by distance to a deal</div>
+      <div class="viz-s">Rings outward: order window open now · this quarter · 2-3 quarters · 12-24 months. Blip size = scale of the buying programme behind the target, 1 to 5.</div>
+      <div class="viz-wrap">
+        <svg id="radar" viewBox="0 0 680 600" role="img" aria-label="Polar chart of ADIPEC targets by role and time to transact"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="leg" id="leg"></div>
+    </div>
+    <div class="dcol" id="detail"></div>
+  </div>
+</div>
+</div>
+
+<div class="panel" id="p-brief">
+<h2>Before you go</h2>
+<p>ADIPEC 2026 runs <b>2-5 November 2026</b> at ADNEC Centre Abu Dhabi: <b>2,250+ exhibiting companies</b>, <b>54</b> NOCs, IOCs, NECs and IECs, <b>16 exhibition halls</b>, <b>30 country pavilions</b>, and more than <b>380 sessions</b> across <b>11 Strategic Conference programmes</b>. The organiser reports that the 2025 edition generated <b>US$53bn in value across more than 49,000 deals</b>.</p>
+
+<p>China is the second-largest national cohort on the floor after the host. That is the opportunity and the problem in the same sentence.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="n">260</div><div class="l">exhibitor records registered to China - 227 of them inside the CN pavilion</div></div>
+  <div class="kpi"><div class="n">114</div><div class="l">Chinese exhibitors in Hall 13 alone; 51 in Hall 10, 42 in Hall 15</div></div>
+  <div class="kpi"><div class="n">$13bn</div><div class="l">of ADNOC Gas EPC awarded in two public rounds - two of the three largest packages went to Chinese and Italian contractors</div></div>
+  <div class="kpi"><div class="n">25</div><div class="l">targets on this board, every stand number verified in the exhibitor file</div></div>
+</div>
+
+<div class="key">
+  <b>The one pattern this board is built on.</b>
+  <b>ADNOC does not buy your equipment. Its contractors do - and an increasing share of those contractors are Chinese.</b>
+  In August 2026 ADNOC Gas placed the second phase of its Rich Gas Development programme: <b>Wison Engineering of Shanghai took the Habshan package at a reported $3.9bn</b> (the company's own filing puts it at approximately $4.04bn / RMB 27.22bn) and <b>Tecnimont, MAIRE's E&amp;C unit, took Ruwais phase three at $4.3bn</b>. Separately, <b>Sinopec Engineering</b> reported <b>$750m</b> of Habshan construction work for ADNOC in the same month. On the offshore side, ADNOC took a <b>$6.2bn</b> FID on the Umm Shaif Gas Cap in July 2026, and McDermott's package four - <b>more than $1bn</b> - will be fabricated at the <b>QMW yard in Qingdao</b>.
+  Four of those five buying centres are reachable in Chinese. Three of them have a stand at this show. None of them is in the CN pavilion.
+</div>
+
+<div class="warn"><b>Three things to be clear about before the floor opens.</b>
+<b>1.</b> <b>Standing at your own stand is not a sales strategy.</b> 227 Chinese companies are inside one pavilion footprint; 48 of the 260 describe pipe, tube or fittings, 45 drilling and oilfield equipment, 37 steel and fabrication, 27 valves. In the CN pavilion your most likely conversation is with a competitor. The buyer halls are 4 to 9, Hall 11 and the Atrium.
+<b>2.</b> <b>ICV is a process, not a conversation.</b> ADNOC's In-Country Value score must be certified annually by an ADNOC-approved certifying body. A supplier without certification can still bid, but scores zero on that criterion. You will not fix that at a stand in four days - so do not spend the four days trying. Collect the process from ADNOC and collect the orders from the EPC contractors, whose own vendor lists are not scored the same way.
+<b>3.</b> <b>The exhibitor file is a snapshot, not the full show.</b> It holds <b>1,819 records</b> against the <b>2,250+</b> companies ADIPEC officially expects, so roughly four hundred are unaccounted for. Everything on this board marked <span class="ev e-own">verified in file</span> has a stand number you can walk to. McDermott, for one, does <i>not</i> appear in the file - which is not evidence that it is absent, only that the file does not carry it. Check the app before crossing anything off.
+</div>
+
+<div class="note"><b>How to read the radar.</b> Four groups that behave nothing alike. <b>Chinese EPC and procurement arms</b> already hold Gulf money and buy in your language - shortest path, highest conversion. <b>International EPC contractors</b> place the package orders and, on EPCM scopes, write the vendor list the owner then uses. <b>Asset owners and licensors</b> approve and specify but rarely place the order themselves; their ring position reflects how long approval takes, not how little they matter. <b>The China cohort</b> is drawn faded because it is reconnaissance - the competitive density inside your own pavilion, measured rather than guessed.</div>
+</div>
+
+<div class="panel" id="p-signal">
+<h2>The signal gap</h2>
+<p class="lead">Market intelligence is not a list of tenders. A tender is the last moment in a sequence, and by the time it is published the specification is written, the vendor list is closed and the price band is set. Everything useful happens earlier - and almost all of it is public.</p>
+
+<p>The ADNOC Gas Rich Gas Development programme is the cleanest demonstration available this year, because every step is in the public record and the final step happened eleven weeks before this show.</p>
+
+<div class="viz" style="margin:18px 0">
+  <div class="viz-t">Rich Gas Development - what was knowable, and when</div>
+  <div class="viz-s">Each marker is a dated public announcement. The band marks the interval between the first public naming of the next phases and the award of those phases.</div>
+  <div class="viz-wrap"><svg id="sgap" viewBox="0 0 680 320" role="img" aria-label="Timeline of public announcements before the ADNOC Gas phase two awards"></svg></div>
+</div>
+
+<div class="key">
+  <b>Read the sequence again as a supplier.</b>
+  <b>June 2025.</b> ADNOC Gas approves $5bn for phase one. Wood takes $2.8bn of EPCM at Habshan; Petrofac and Kent share $1.2bn at Das Island; $1.1bn is earmarked for Asab and Buhasa with no contractor named. The release states that future phases, “currently in planning”, extend to <b>Habshan and Ruwais</b>, and that FIDs on two further phases are expected “in the coming years”.
+  <b>At that moment</b> the location of the next two mega-packages is public. Not the contractor, not the price - the location and the scope family.
+  <b>August 2026.</b> Phase two is awarded. Habshan to Wison, $3.9bn. Ruwais phase three to Tecnimont, $4.3bn. Exactly where the 2025 release said it would be.
+  <b>A supplier who read the 2025 release had fourteen months</b> to qualify with the three or four contractors capable of winning Habshan or Ruwais, before any of them needed a vendor list. A supplier who waits for the tender has eleven weeks and no relationship.
+</div>
+
+<h3>What a gap looks like when it is still open</h3>
+<p>The same phase-one release contains something more useful than the awards: <b>$1.1bn earmarked for the Asab and Buhasa upgrades with no contractor publicly named</b>. That is not an award. It is an unassigned budget line in a committed programme - the most valuable single object in this kind of research, because the specification is not yet fixed and the vendor list does not yet exist.</p>
+
+<p>Four more open-ended positions sit in the same programme family:</p>
+<ul>
+  <li><b>Umm Shaif Gas Cap</b> - $6.2bn FID taken July 2026, gas production expected by 2030. One EPCI package (four) is reported awarded to McDermott at more than $1bn. The other packages were not named in the sources used here.</li>
+  <li><b>McDermott's package four fabrication</b> sits at the <b>QMW yard in Qingdao</b>, with engineering and project management run from McDermott's UAE offices. A Chinese supply chain feeding a Gulf offshore topside, physically located in Shandong.</li>
+  <li><b>Sinopec Engineering's two 60-month Aramco frameworks</b> - inspection, maintenance and retrofit, plus project-management consultancy - carry no guaranteed value. Work arrives as call-offs over five years, which rewards being pre-approved and punishes arriving when a call-off is issued.</li>
+  <li><b>CPECC's South East off-plot project</b> for ADNOC Onshore, estimated above $1bn, began works in March 2026; subcontracts reported in July 2026 went $195m to CPECC First Division, $130m to International Development Company and $54m to Likhitha Infrastructure. Material packages beneath those subcontracts are still being placed.</li>
+</ul>
+
+<div class="note"><b>Why this is the product.</b> Nobody sells the information above, because none of it is a secret - it is scattered across a FID press release from June 2025, an ENR article from August 2026, a Chinese listed company's interim results, a MEED subcontract report and an exhibitor file with 1,819 rows. The work is in holding all of it at once and asking one question of it: <i>who will have to buy my product, and when did they find out they would need it?</i></div>
+</div>
+
+<div class="panel" id="p-backlog">
+<h2>Backlog windows</h2>
+<p class="lead">Every row below is a dated, publicly reported position. The right-hand column is the only judgement on the page: whether the equipment money behind that position is already committed to vendors, or still open.</p>
+
+<table>
+<thead><tr><th>Position</th><th>Client</th><th>Value</th><th>Reported</th><th>Where it is on the floor</th><th>Order window</th></tr></thead>
+<tbody>
+<tr><td><b>RGD phase two - Habshan processing train + 220 kV switch station</b></td><td>ADNOC Gas</td><td>$3.9bn reported; ~$4.04bn / RMB 27.22bn per the contractor</td><td>Aug 2026</td><td><b>Wison Engineering</b> - Hall 12 · 12113</td><td><b>Open.</b> Eleven weeks from award to show; long-lead packages being specified now.</td></tr>
+<tr><td><b>RGD Ruwais phase three - NGL expansion, new fractionation train, propane / butane / condensate recovery</b></td><td>ADNOC Gas</td><td>$4.3bn</td><td>Aug 2026</td><td><b>MAIRE / Tecnimont</b> - Hall 5 · 5240</td><td><b>Open.</b> Largest single award of the round.</td></tr>
+<tr><td><b>Habshan construction works</b></td><td>ADNOC</td><td>$750m</td><td>Aug 2026</td><td><b>Sinopec ME Office</b> - Hall 8 · 8210</td><td><b>Open.</b> Construction scope - bulk material and site-fabricated items.</td></tr>
+<tr><td><b>Umm Shaif Gas Cap - package four jacket and topside</b></td><td>ADNOC</td><td>“more than $1bn”</td><td>Aug 2026</td><td>McDermott - <b>not in the exhibitor file</b>; fabrication at QMW, Qingdao</td><td><b>Open, and in China.</b> One of the largest offshore modules by weight in the Middle East.</td></tr>
+<tr><td><b>South East off-plot facilities - off-pad wells and flowlines, five fields</b></td><td>ADNOC Onshore</td><td>&gt;$1bn EPC; subcontracts $195m / $130m / $54m</td><td>Works from Mar 2026; subcontracts Jul 2026</td><td><b>CNPC International</b> - Atrium · A10 · <b>CPTDC</b> - Hall 11 · 11460</td><td><b>Open beneath the subcontracts.</b> Line pipe, valves, manifolds, instrumentation.</td></tr>
+<tr><td><b>Aramco frameworks - inspection, maintenance, retrofit; and PMC</b></td><td>Saudi Aramco</td><td>No guaranteed value; 60 months each</td><td>Aug 2026</td><td><b>Sinopec ME Office</b> - Hall 8 · 8210</td><td><b>Rolling.</b> Call-off purchasing to 2031. Pre-approval is the whole game.</td></tr>
+<tr><td><b>Ras Tanura refinery emergency repair</b></td><td>Saudi Aramco</td><td>$45m</td><td>Aug 2026</td><td><b>Sinopec ME Office</b> - Hall 8 · 8210</td><td><b>Short.</b> Emergency scope buys from whoever is already approved.</td></tr>
+<tr><td><b>RGD phase one - Asab and Buhasa upgrades</b></td><td>ADNOC Gas</td><td>$1.1bn earmarked</td><td>Jun 2025</td><td><b>No contractor publicly named</b> in the sources used here</td><td><b>Unassigned.</b> The most interesting line on this table.</td></tr>
+<tr><td><b>RGD phase one - Habshan EPCM</b></td><td>ADNOC Gas</td><td>$2.8bn</td><td>Jun 2025</td><td><b>Wood</b> - Hall 6 · 6350</td><td><b>Specification stage passed; vendor list live.</b> EPCM writes the list the owner uses.</td></tr>
+<tr><td><b>RGD phase one - Das Island liquefaction</b></td><td>ADNOC Gas</td><td>$1.2bn joint</td><td>Jun 2025</td><td><b>Petrofac</b> Hall 12 · 12640 · <b>Kent</b> Hall 8 · 8230</td><td><b>Partly placed.</b> Island logistics favour skidded and packaged supply.</td></tr>
+<tr><td><b>Bapco forward procurement plan - exchanger components, tube prequalification</b></td><td>Bapco Energies</td><td>No values published</td><td>Published plan, quarters stated without a year</td><td><b>Bapco Energies</b> - Hall 6 · 6110</td><td><b>Open and documented.</b> The only Gulf buyer that publishes forward items by quarter.</td></tr>
+</tbody>
+</table>
+
+<div class="warn"><b>What is deliberately not on this table.</b> No forecast of your own order value, no estimated equipment share of any contract value, no probability figure. Equipment content as a percentage of EPC value varies by scope between roughly a tenth and a half, and publishing a single multiplier against someone else's $4bn contract would be a guess dressed as research. The rows above are dated facts and one judgement column. Where a number does not exist, the cell says so.</div>
+</div>
+
+<div class="panel" id="p-route">
+<h2>Route</h2>
+<p class="lead">Four days, sixteen halls. The CN pavilion blocks sit in Halls 13, 10, 15, 12 and 16; the buying centres sit in Halls 4 to 9, Hall 11 and the Atrium. This is the shortest walk that touches every Tier 1 target, built from the hall and stand numbers in the exhibitor file.</p>
+
+<h3>Leg 1 - the Chinese money (Halls 11, 12, 8 and the Atrium)</h3>
+<p>Run this on day one, before the floor fills and before the Atrium stands fill with delegations.</p>
+<ul>
+  <li><b>Hall 11 · 11460 - CPTDC.</b> Vendor registration pack, category buyer name. One form, one person.</li>
+  <li><b>Hall 12 · 12113 - Wison Engineering.</b> Habshan phase two long-lead packages. Then <b>12640 - Petrofac</b>, same hall, Das Island packaging strategy.</li>
+  <li><b>Hall 8 · 8210 - Sinopec ME Office</b>, then <b>8230 - Kent</b> twenty metres away.</li>
+  <li><b>Atrium · A10 - CNPC International.</b> Ask for the warm handover into CPECC project procurement; while in the Atrium, <b>A210 - ADNOC</b> and <b>A110 - XRG</b> are in the same loop.</li>
+</ul>
+
+<h3>Leg 2 - Hall 5, the highest-density stand at the show</h3>
+<p><b>Hall 5 · 5240</b> carries fifteen companies on one shared stand, with ARDECO as main exhibitor. Four of them are on this board: <b>MAIRE / Tecnimont</b> ($4.3bn Ruwais), <b>Worley</b> (EPCM specification influence), <b>Linde</b> (cryogenic approvals), <b>Descon</b> (turnaround replacement buying). Also on it: Conpipe, Grupo Cunado, Barton Firtop, HAREKET, MEISCO, SA Fire Protection, Solus Emirates, GruppOmega, Context Labs, TAQANA. Budget forty minutes and know in advance which of the four you came for. <b>Borouge is thirty metres away at 5352.</b></p>
+
+<h3>Leg 3 - Hall 6, four targets in one hall</h3>
+<ul>
+  <li><b>6350 - Wood.</b> EPCM at Habshan; ask how a vendor joins a list mid-project, and who signs it off.</li>
+  <li><b>6110 - Bapco Energies.</b> The published procurement plan. This is the one stand that can turn into a bid document.</li>
+  <li><b>6210 - Lamprell.</b> Whether imported material inside a UAE-fabricated module keeps the ICV score intact.</li>
+  <li><b>6234 - Saipem.</b> What delivery guarantee gets a first order placed on an offshore scope.</li>
+</ul>
+
+<h3>Leg 4 - Halls 9, 4 and 16</h3>
+<ul>
+  <li><b>Hall 9 · 9420 - Samsung E&amp;A</b>, then <b>9434 - CNOOC Iraq</b>, same hall. One qualification conversation, one realistic first market.</li>
+  <li><b>Hall 4 · 4150 - Honeywell</b>, the licensor gate. Hall 4 also holds TechnipFMC 4420, Schlumberger 4330, Weatherford 4340 and BGP / CNPC 4210.</li>
+  <li><b>Hall 16 · 16445 - ADNOC's operational stand</b>, not the Atrium one, and <b>16455 - Chiyoda</b>. If your own stand is in Hall 16, this is a two-minute walk and the cheapest buyer access in the Chinese cohort.</li>
+</ul>
+
+<h3>Leg 5 - your own pavilion, last and briefly</h3>
+<p>Halls 13, 15 and 10 hold 207 of the 260 Chinese exhibitors. Walk them once, late, with one purpose: to see what certifications your strongest domestic rivals are leading with. <b>Hall 15 · 15162 - Zhuhai Jutal</b> is the exception in the CN footprint, because a 500,000 m² yard serving ADNOC and Aramco is a buyer, not a rival.</p>
+
+<div class="note"><b>The arithmetic that decides the show.</b> Four days, roughly thirty hours on the floor. Legs 1 to 4 are about eleven hours including conversation time. That leaves nineteen hours for your own stand. Most Chinese exhibitors spend twenty-eight of the thirty at the stand and two walking. The point of this board is to invert that ratio deliberately rather than by accident.</div>
+</div>
+
+<div class="panel" id="p-bids">
+<h2>Bid tactics</h2>
+<p class="lead">Gulf procurement is not one kind of auction, and the mistake most new entrants make is bidding all of them the same way. Four structures appear on this board, and each has a different winning strategy.</p>
+
+<h3>1 · The sealed-bid common-value tender - where the winner's curse lives</h3>
+<p>A refinery exchanger package, a line-pipe lot, a valve schedule: the item is worth roughly the same to every bidder, and nobody knows that value exactly. Each bidder estimates it. In that structure the bidder who wins is, by construction, the one whose estimate was highest - which means the winner is systematically the most optimistic party in the room. Win at your honest estimate and you have probably overpaid for the scope you did not price correctly.</p>
+<p>The correction is to <b>shade your estimate downward in proportion to the number of bidders</b>. Against three bidders a modest discount to your own estimate is enough. Against twelve, the winning bid is far out in the tail of the estimate distribution and the shading has to be severe - or you should not bid. This is why the question <i>“how many are you inviting?”</i> is worth more than any technical question you can ask a buyer, and why it is almost always answered.</p>
+<p><b>Specific to this floor:</b> 48 of the 260 Chinese exhibitors describe pipe, tube or fittings. If you make line pipe and you are bidding an open Gulf tender, assume a crowded field and price accordingly - or change the structure you are bidding into, which is what the next three sections are about.</p>
+
+<h3>2 · The scored tender - where ICV changes the equilibrium</h3>
+<p>ADNOC scores In-Country Value alongside price. A supplier without annual ICV certification can still bid but is scored zero on that criterion. This converts a price auction into a <b>scoring auction</b>, and scoring auctions reward a different move: instead of cutting price, buy score.</p>
+<p>The arithmetic is worth doing explicitly. If a competitor holds a meaningful ICV score and you hold none, you must beat them on price by enough to outweigh the scoring gap - a discount you are giving away permanently, on every bid, for as long as you remain uncertified. Set against that, the cost of certification and of routing fabrication through a UAE yard is a one-off. In almost every realistic case the one-off is cheaper than the permanent discount, and the companies that never run this calculation keep bidding into a structural handicap and concluding that the market is closed.</p>
+<p><b>Three routes to score, in ascending cost:</b> fabricate the final assembly at a UAE yard such as Lamprell (Hall 6 · 6210) so local value is counted there; supply through a UAE-domiciled partner who holds the certificate; obtain your own certification through an ADNOC-approved certifying body, renewed annually.</p>
+
+<h3>3 · The EPC package buy - a negotiation, not an auction</h3>
+<p>When Wison, Tecnimont, Wood or Samsung E&amp;A buys a package, it is not running a public auction. It is drawing from a vendor list, usually of three to six names, and the real contest happened months earlier at qualification. <b>The auction you want to win is the qualification, not the bid.</b> On a list of four you have a 25% prior before you have quoted anything; off the list your probability is zero regardless of price.</p>
+<p>This reframes what a stand meeting is for. Asking for a tender is asking to enter a lottery. Asking <i>how a vendor joins the list, who signs it off, and what document usually fails</i> is asking to change your prior. The second question is answered freely at almost every stand, because it costs the buyer nothing and solves a problem they also have.</p>
+
+<h3>4 · The framework call-off - an option, priced as one</h3>
+<p>Sinopec Engineering's two 60-month Aramco frameworks carry no guaranteed value; assignments arrive as call-offs. Bapco publishes forward items by quarter with no values. In both cases the tender you are bidding is <b>an option on future work</b>, not the work. Two consequences follow. First, bid the framework on capability and lead time rather than on your sharpest price, because the price that wins the framework will anchor five years of call-offs. Second, the value of being on the framework is proportional to how few others are on it - so framework rounds are the ones to enter early, when the field is thin, rather than at renewal when it is not.</p>
+
+<div class="key">
+  <b>One more structure, the one nobody prices: the cost of bidding itself.</b>
+  Preparing a Gulf tender response - documentation, third-party certification, translation, bid bond, travel - costs real money whether you win or lose. That makes a crowded open tender an <b>all-pay contest</b>: every entrant pays, one gets paid. In a twelve-bidder field with a thin margin, the expected value of participation is frequently negative even when the win is profitable.
+  The implication is uncomfortable and correct: <b>a disciplined supplier bids fewer tenders than it is invited to</b>. The capacity freed by declining three crowded open tenders is exactly the capacity needed to qualify with two EPC vendor lists, where the field is four names instead of twelve. That trade is the whole argument for buying intelligence before the tender rather than bid support after it.
+</div>
+
+<div class="note"><b>What to ask at every stand, in order.</b> How many are usually invited for this kind of package · who writes the vendor list and who signs it off · what document most often fails for a new manufacturer · is ICV scored on this scope or only on direct supply · what delivery guarantee gets a first order placed. Five questions. None of them is a request for a tender, and all five change how you bid.</div>
+</div>
+
+<div class="panel" id="p-icv">
+<h2>ICV &amp; route in</h2>
+<p class="lead">The single structural barrier facing every Chinese exhibitor on this floor, and the three legitimate ways around it. This matters more than any individual meeting on the target list.</p>
+
+<h3>What the rule actually says</h3>
+<p>ADNOC's In-Country Value programme requires suppliers of goods or services to ADNOC - whether contracting directly or through an intermediary - to hold an ICV score certified by an <b>ADNOC-approved certifying body</b>, and that certification must be <b>carried out annually</b>. A supplier without it can still submit a bid; it is simply <b>scored zero</b> on that criterion and competes against bidders who are not. The score measures value added inside the UAE and is built from goods manufactured, revenue, exports, investment, Emiratisation, third-party spend and expatriate contribution. No public threshold or fixed tender weighting is published in the source used here, and none is invented on this page.</p>
+
+<h3>Why this is the real reason the direct route is slow</h3>
+<p>It is tempting to read a failed ADNOC approach as a preference against Chinese suppliers. The mechanism is duller and more tractable than that: an uncertified bidder is carrying a scoring deficit on every submission, and no amount of stand-floor relationship changes the score. That is why ADNOC sits in the third ring of this board's radar while Wison and CPTDC sit in the first. It is a sequencing judgement, not a judgement about where the money is.</p>
+
+<h3>Route A - the EPC vendor list, which is scored differently</h3>
+<p>An EPC contractor's own vendor list is the contractor's commercial instrument. Where the contractor carries the country-value obligation at project level, a component bought from abroad and incorporated into locally executed work does not sit on your score - it sits inside theirs. This is why the EPC and EPCM targets on this board are rated above the asset owners: the same equipment reaches the same plant, through a buyer whose qualification process is technical rather than national.</p>
+
+<h3>Route B - the UAE fabrication yard</h3>
+<p>Lamprell (Hall 6 · 6210) and Descon (Hall 5 · 5240) fabricate inside the UAE. Fabrication performed locally generates local value at the yard; imported components inside a locally fabricated module are a materials input to that work. For a manufacturer unwilling to build a UAE factory, this is the cheapest structural answer available, and the question to put to the yard directly is the one on their target card: <i>does imported material inside a UAE-fabricated module keep your score intact?</i></p>
+
+<h3>Route C - your own certification, or a certified partner</h3>
+<p>Certification through an ADNOC-approved body, renewed annually, is the only route that makes you independently scorable. It is also the slowest and the most expensive - and, per the bid-tactics arithmetic, it is usually still cheaper than the permanent discount that an uncertified bidder pays forever. The intermediate version is to supply through a UAE-domiciled partner who already holds a score, which is why the “ICV / JV partner” filter exists on the target list.</p>
+
+<div class="key">
+  <b>What this means for the four days.</b>
+  <b>Do not</b> spend them queueing at the ADNOC Atrium stand to ask for a tender. Spend ten minutes at the Hall 16 operational stand collecting the Supplier Hub registration route for your category code and the name of the certifying body they prefer.
+  <b>Do</b> spend the rest of the time on the EPC and yard conversations, where your certification set - ASME, API, material certificates, welding qualifications, third-party inspection access - is the actual currency and is assessed on its merits.
+  <b>And start the certification clock anyway.</b> It is annual, it is slow, and the companies that will be winning ADNOC-scored work in 2028 started it in 2026.
+</div>
+
+<div class="note"><b>Bahrain is the exception worth remembering.</b> Bapco Energies publishes a forward procurement plan by quarter and by item on the Bahrain Tender Board site, and the Tender Board's 2025 annual report records 790 tenders published and 1,930 awarded or overseen across 69 purchasing authorities that published plans. No category breakdown is given, so nothing can be derived about the share going to any equipment family - but a public, itemised forward plan is a far lower barrier to a first Gulf reference than a scored ADNOC tender. First reference in Bahrain, then the UAE, is a faster sequence than the UAE first.</div>
+</div>
+
+<div class="panel" id="p-conference">
+<h2>Conference</h2>
+<p class="lead">ADIPEC 2026 runs more than <b>380 sessions</b> across <b>11 Strategic Conference programmes</b>, plus the SPE Technical and Downstream Technical programmes. For a manufacturer the conference matters for one reason only: it is where buyers say what they will need before they tender it.</p>
+
+<h3>What is new this year</h3>
+<p>The Strategic Conference opens with a new <b>Energy Security Forum</b>. Six programmes are new - <b>Energy Security &amp; Resilience</b>; <b>Policy, Regulation &amp; Governance</b>; <b>Upstream</b>; <b>Clean Power, Molecules &amp; Carbon Management</b>; <b>Grids, Infrastructure &amp; Industrial Execution</b>; <b>Workforce &amp; Skills</b>. Two existing programmes are updated: <b>AI, Digital &amp; Technology Innovation</b> and <b>Downstream, Chemicals &amp; Industrial Value Chains</b>. The theme of the edition is mobilising investment in resilient and intelligent energy systems; the chairman is Abdulmunim Al Kindy and the organiser is dmg events.</p>
+
+<h3>The two programmes that matter to an equipment supplier</h3>
+<p><b>Grids, Infrastructure &amp; Industrial Execution</b> is the one to sit in. “Industrial execution” is the language owners and EPCs use for exactly the bottleneck you sell into - fabrication capacity, long-lead equipment, supply-chain sequencing. Statements made in this programme about where execution capacity is short are statements about where orders will be placed.</p>
+<p><b>Downstream, Chemicals &amp; Industrial Value Chains</b> carries the refinery and petrochemical build and turnaround pipeline, which is where exchangers, columns, vessels, valves and rotating equipment are consumed.</p>
+
+<h3>Published speakers, and the honest limit</h3>
+<p>Twenty early-confirmed speakers were named in the event announcement, including <b>Suhail Mohamed Al Mazrouei</b>, UAE Minister of Energy and Infrastructure; <b>Wang Yuetao</b>, Chairman of <b>Zhenhua Oil</b>; <b>Stuart Bradie</b>, Chair, President and CEO of <b>KBR</b> (Hall 7 · 7254); <b>Olivier Le Peuch</b>, CEO of <b>SLB</b>; <b>Lorenzo Simonelli</b>, Chairman and CEO of <b>Baker Hughes</b> (Hall 3 · 3432); <b>Haruhiko Ando</b>, CEO of the Japan Cooperation Center for Petroleum and Sustainable Energy; plus Wael Sawan (Shell), Patrick Pouyanné (TotalEnergies), Meg O'Neill (bp), Claudio Descalzi (ENI), Christian Bruch (Siemens Energy), Richard Jackson (Oxy) and Aliko Dangote (Dangote Group).</p>
+<p><b>Session-level mapping is not claimed on this board.</b> The exhibitor file contains no agenda data, and which speaker appears in which session at what time was not published in the sources used here. Treat the names as a reason to check the agenda in the app on arrival, not as a schedule.</p>
+
+<div class="note"><b>How to use a conference session commercially.</b> Not by networking in the room - by writing down two things. First, any stated capacity constraint (“we are short of fabrication slots”, “long-lead items are the schedule risk”): that is a demand signal with a date on it. Second, any named project or location not yet tendered: that is the next Habshan, fourteen months early. Both are free, and almost nobody in the room is writing them down.</div>
+</div>
+
+<div class="panel" id="p-outreach">
+<h2>Outreach</h2>
+<p class="lead">Four letters to send before 2 November, written to the published contacts in the exhibitor file. Each one asks for a specific thing that the recipient can answer in a sentence, because a stand meeting booked around a precise question is kept and a general introduction is not.</p>
+<div id="mails"></div>
+<div class="note"><b>Why these are short and ask so little.</b> Every one of these people will receive several hundred pre-show emails. The ones they answer are the ones where the reply is cheap: a name, a form, a document title. Ask for the vendor registration route and you get it. Ask for a tender and you get silence - and you have spent your only approach.</div>
+</div>
+
+<div class="panel" id="p-method">
+<h2>Method &amp; rating</h2>
+
+<h3>Sources, and what each one can carry</h3>
+<ul>
+  <li><b>The ADIPEC 2026 exhibitor file - 1,819 records, 19 fields.</b> Every hall number, stand number, pavilion block and published contact email on this board comes from it. Counts in this board (260 China records, 227 in the CN pavilion, 114 in Hall 13, 51 in Hall 10, 42 in Hall 15, product-mix tallies) were computed directly from those rows. It holds 1,819 of the <b>2,250+</b> companies officially expected, so <b>absence from the file is not evidence of absence from the show</b> - McDermott is the example on this board.</li>
+  <li><b>Dated trade and company reporting</b> for every contract figure: ENR and Offshore Technology for the August 2026 ADNOC Gas phase-two awards; gasworld for the June 2025 phase-one FID and its breakdown; Sinopec Engineering's first-half 2026 results reporting for the $750m Habshan and $45m Ras Tanura awards and the two Aramco frameworks; Offshore Technology for the McDermott Umm Shaif EPCI and the QMW Qingdao fabrication location; MEED for the CPECC South East off-plot subcontracts.</li>
+  <li><b>Official ADIPEC publications</b> for scale and programme: 2,250+ exhibitors, 54 NOCs/IOCs/NECs/IECs, 16 halls, 30 country pavilions, 380+ sessions, 11 Strategic Conference programmes, the named speaker list, and the organiser's 2025 figure of $53bn across 49,000+ deals.</li>
+  <li><b>ADNOC ICV programme material</b> for the certification rule, the annual renewal requirement, the zero-score consequence and the components of the score.</li>
+  <li><b>Bahrain Tender Board publications</b> for the Bapco forward procurement plan and the 2025 annual report totals.</li>
+</ul>
+
+<h3>What is deliberately absent</h3>
+<p>No estimate of equipment content as a share of any EPC contract value. No forecast order value for any target. No probability of winning. No named individual attached to a conference session. No tender list from a portal that does not publish one - Aramco, ADNOC and QatarEnergy publish nothing public; their RFx traffic is visible only inside Ariba, Supplier Hub and Mushtaryat after registration. Where a figure does not exist in a source, this board says so rather than filling the cell.</p>
+
+<h3>How the rating works</h3>
+<div class="tiers">
+  <div class="tiercard"><div class="lvl">Tier 1 · priority</div>A live, dated, publicly reported buying position, reachable at this show, with the order window open. Nine targets.</div>
+  <div class="tiercard"><div class="lvl">Tier 2 · build</div>Real buying capacity but either slower approval, smaller scope, or no package publicly attributed in this source set. Honest about which.</div>
+  <div class="tiercard"><div class="lvl">Tier 3 · watch</div>Strategic or specification value with no near-term order. Worth ten minutes if the stand is already on your route.</div>
+  <div class="tiercard"><div class="lvl">Channel</div>A procurement arm rather than an end user - CPTDC being the clearest case. One registration, many projects.</div>
+  <div class="tiercard"><div class="lvl">Peer from China</div>Reconnaissance. Drawn faded. Carried to measure competitive density in your own pavilion rather than to guess at it.</div>
+</div>
+
+<p><b>Ring position is time to an order, not importance.</b> ADNOC is the largest buyer on this board and sits in the third ring, because annual ICV certification is a months-long process. Wison sits in the first ring with a four-billion-dollar award eleven weeks old. Both placements are deliberate.</p>
+<p><b>Blip size is the scale of the buying programme behind the target</b>, 1 to 5 - not the size of the company and not a revenue estimate.</p>
+
+<div class="warn"><b>Verify two things on arrival.</b> <b>One:</b> stand numbers move. Everything here is from the exhibitor file as supplied; check the app on day one, particularly the shared stands - Hall 5 · 5240 carries fifteen companies and Hall 1 · 1160 carries fifty-two, and shared stands are the ones that change. <b>Two:</b> published exhibitor emails are often a marketing or events mailbox rather than a buyer. Use them to open the door and get a name; the name is the asset.</div>
+</div>
+
+</div>
+
+<footer>
+  Fuels24 Inc · Gleb N. Zamyatin, MSc · <a href="mailto:z@fuels24.com">z@fuels24.com</a> · linkedin.com/in/glebzamyatin · gleb-fuels24.github.io/ai · calendly.com/7989347/30min<br>
+  Built 17 October 2026 from the ADIPEC 2026 exhibitor file, adipec.com and dated public reporting. Stand numbers come from a file snapshot and should be confirmed in the ADIPEC app before walking.
+</footer>
+
+<script>
+const TT={1:["t1","Tier 1 · priority"],2:["t2","Tier 2 · build"],3:["t3","Tier 3 · watch"],s:["tc","Channel / procurement arm"],x:["tx","Peer from China"]};
+const FT={d:["fm","Direct AVL route"],e:["fr","EPC package buy"],y:["ft","Yard / fabrication buy"],i:["fv","ICV / JV partner"]};
+const EVT={own:["e-own","verified in file"],feed:["e-feed","file · verify"],unver:["e-unver","not in file"],nostand:["e-nostand","no stand"]};
+const SECT=["Chinese EPC & procurement arms","International EPC holding Gulf backlog","Asset owners & licensors","China cohort on the floor"];
+const SECT_SUB=["the money is already Chinese","they place the package orders","they approve, EPC orders","who you are standing next to"];
+const RING=["Order window open now","This quarter","2-3 quarters","12-24 months"];
+const ST={none:"Not started",sent:"Email sent",booked:"Meeting booked",met:"Met at show",nofit:"No fit / parked"};
+const KEY="cn_adipec_status_v1";
+let S={}, st={tier:"all",fit:"all",sel:null};
+try{ S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ S={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+const D=[
+
+/* ============ 0 · Chinese EPC & procurement arms ============ */
+{id:"cptdc",t:"s",nm:"China Petroleum Technology &amp; Development Corp (CPTDC)",loc:"Hall 11 · 11460",vf:false,ev:"own",ct:"China · CNPC",fit:"ey",rd:[0,1,5],short:"CPTDC",
+ em:"contact withheld in this sample",web:"",
+ acc:'Listed in the ADIPEC exhibitor file as a China-country main exhibitor with a stand of its own, not inside the CN pavilion block - Hall 11 sits in the buyer half of the venue. Published exhibitor contact <b>contact withheld in this sample</b>, an Abu Dhabi-facing mailbox rather than a Beijing one.',
+ proj:'CPTDC is CNPC\'s equipment and materials trading arm - the entity that converts a CNPC or CPECC project award into purchase orders on Chinese factories. It does not design plants; it buys them piece by piece.',
+ dem:'The live CNPC-family scope in Abu Dhabi is public: CPECC is main contractor on ADNOC Onshore\'s South East off-plot facilities project, estimated at <b>more than $1bn</b>, works started in March 2026, and subcontracts were reported in July 2026 - <b>$195m</b> to CPECC First Division (China), <b>$130m</b> to International Development Company (UAE), <b>$54m</b> to Likhitha Infrastructure (India, 21-month duration). Off-pad wells and flowlines at Mender, Qusahwira, Shah, Asab and Sahil. Flowlines mean line pipe, valves, manifolds, instrumentation - all of it buyable from this floor.',
+ why:'Rated above every asset owner on this board for one reason: the approval chain is short and already Chinese. A manufacturer who clears CPTDC\'s vendor list is buying into every CNPC overseas project at once, not one tender.',
+ ice:'“CPECC started the South East off-plot works in March and the subcontracts went out in July. Which material packages are still being sourced through you rather than locally?”',
+ ask:'Ask for the CPTDC vendor registration pack and the name of the category buyer for your product family. One form, one named person - that is the entire meeting objective.',
+ evt:'Hall 11 · 11460. From the CN pavilion in Hall 13 this is a two-hall walk, and it is the single most valuable two-hall walk on the floor.'},
+
+{id:"wison",t:"1",nm:"Wison Engineering Ltd.",loc:"Hall 12 · 12113",vf:false,ev:"own",ct:"China · Shanghai",fit:"ey",rd:[0,1,5],short:"Wison",
+ em:"contact withheld in this sample",web:"https://www.wison-engineering.com/",
+ acc:'In the exhibitor file as a China-country main exhibitor, oddly recorded against the UK pavilion block, Hall 12 · 12113. Published contact <b>contact withheld in this sample</b>. LinkedIn company page is active.',
+ proj:'Own description: oil &amp; gas processing, petrochemicals, C1 chemicals, new energy; ethylene with patented cracking furnace technology, MTO, sulphur processing, PDH, green hydrogen, modular solutions. EPC, so it owns the procurement.',
+ dem:'In August 2026 Wison was reported as winner of the EPC contract for <b>phase two of ADNOC Gas\'s Rich Gas Development project</b> at Habshan - value reported as <b>$3.9bn</b> (ENR) and <b>approximately $4.04bn / RMB 27.22bn</b> (Offshore Technology). Scope named publicly: a new large-scale gas processing train plus a <b>220 kV switch station</b>, gas pipelines, separation and condensate stabilisation, acid gas removal, deep NGL recovery. An award of that size announced in August means the equipment and bulk material packages are being specified right now, in the quarter that contains ADIPEC.',
+ why:'The highest-value single opportunity on this board for a Chinese manufacturer. A $4bn EPC, awarded eleven weeks before the show, run by a Shanghai company that already works in Chinese, with procurement decisions live. There is no colder version of this meeting.',
+ ice:'“Habshan phase two was announced in August. Are the long-lead packages - the 220 kV switch station, the acid gas removal internals, the NGL train exchangers - already placed, or still open?”',
+ ask:'Ask which packages are on the long-lead list and who holds the vendor list for each. Then ask whether being on the ADNOC AVL is a condition for your package or only for the EPC.',
+ evt:'Hall 12 · 12113, one hall from the CN pavilion blocks in Hall 13. Wison is also the natural first stop because the project is in the public record and you can quote it.'},
+
+{id:"sinopecme",t:"1",nm:"Sinopec Group Middle East Office",loc:"Hall 8 · 8210",vf:false,ev:"own",ct:"UAE · China",fit:"ey",rd:[0,2,4],short:"Sinopec ME",
+ em:"contact withheld in this sample",web:"",
+ acc:'Registered to the UAE in the exhibitor file - the regional office, not the Beijing head office - Hall 8 · 8210. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Integrated group: exploration and production, refining, petrochemicals, marketing and trading, storage and pipelines, engineering and R&amp;D. For a supplier the relevant arm is Sinopec Engineering (SEG), which executes and procures.',
+ dem:'Reported with Sinopec Engineering\'s first-half 2026 results in August 2026: <b>$750m</b> for construction work on the <b>Habshan</b> project for ADNOC, and <b>$45m</b> EPC for emergency repair at Saudi Aramco\'s <b>Ras Tanura</b> refinery. Two further <b>60-month framework agreements</b> with Aramco - inspection, maintenance and retrofit at existing plants, and project-management consultancy for future investment projects. Frameworks carry no guaranteed value; work arrives as call-offs, which is exactly the pattern that rewards a pre-approved vendor.',
+ why:'Two live Gulf positions and two five-year frameworks that will generate call-off purchasing for the rest of the decade. Rated Tier 1 but one ring out from Wison because the regional office is a gateway, not the buyer.',
+ ice:'“The Aramco frameworks run 60 months on call-offs. Who at SEG holds the approved-vendor list that those call-offs draw on?”',
+ ask:'Ask to be routed to SEG procurement for the Habshan construction scope, and separately for the Aramco maintenance frameworks - different buyers, different lists.',
+ evt:'Hall 8 · 8210. Hall 8 also holds Kent and Penspen, so this is one walk covering three EPC conversations.'},
+
+{id:"cnpcint",t:"1",nm:"CNPC International Ltd - Dubai Branch",loc:"Atrium · A10",vf:false,ev:"own",ct:"UAE · CNPC",fit:"ei",rd:[0,1,4],short:"CNPC Intl",
+ em:"contact withheld in this sample",web:"",
+ acc:'Atrium · A10 in the exhibitor file. The Atrium is the NOC and major-corporate zone - ADNOC is at A210, XRG at A110, Occidental at A120. CNPC holding an Atrium stand places it among the principals, not the suppliers. Published contact <b>contact withheld in this sample</b>.',
+ proj:'CNPC\'s international arm for the region, and the corporate parent of the CPECC construction entities executing in Abu Dhabi and Iraq.',
+ dem:'The CNPC family\'s visible Gulf construction load is the ADNOC Onshore South East off-plot project (<b>&gt;$1bn</b>, works from March 2026, subcontracts reported July 2026) plus the Iraq portfolio. Iraq is where Chinese equipment volume actually lands; Abu Dhabi is where the specification standard is set.',
+ why:'Tier 1 on access, not on order value. One conversation here can open both CPECC project procurement and CPTDC vendor registration, and the Atrium position means the people on the stand are senior enough to make that introduction.',
+ ice:'“CPECC is running the South East off-plot scope and CPTDC is in Hall 11. Who decides which packages go through CPTDC and which go to local subcontract?”',
+ ask:'Ask for the warm handover to CPTDC in Hall 11 and to the CPECC project procurement lead. An Atrium introduction is worth more than a cold email.',
+ evt:'Atrium · A10. Walk the Atrium once and you pass ADNOC, XRG, Occidental and CNPC in the same loop.'},
+
+{id:"jutal",t:"2",nm:"Zhuhai Jutal Offshore Oil Services",loc:"Hall 15 · 15162",vf:false,ev:"own",ct:"China · Zhuhai",fit:"y",rd:[0,2,3],short:"Jutal",
+ em:"contact withheld in this sample",web:"",
+ acc:'CN pavilion, Hall 15 · 15162. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Own description: founded May 2007; EPC for FPSO topsides, wellhead platforms and gas processing plants; detailed design centre in Shanghai; <b>500,000 m²</b> construction yard at the Zhuhai base. States major clients include <b>Saudi Aramco, ADNOC and PTTEP</b>.',
+ dem:'A yard that fabricates topsides is a continuous buyer of structural steel, piping, valves, fittings, electrical and instrumentation bulks. Jutal is a Chinese buyer of Chinese material for Gulf-destined modules - the whole transaction stays inside one jurisdiction and one language, with the Gulf client\'s specification as the only external constraint.',
+ why:'Tier 2 because the scale is smaller than the EPC majors, but the conversion rate is higher: fabrication yards qualify vendors on material certification, not on country value scoring.',
+ ice:'“Your Gulf modules are built in Zhuhai to ADNOC and Aramco specifications. Which of your bulk material lines are still bought outside China because of a specification constraint?”',
+ ask:'Ask for the yard\'s approved material list and which third-party inspection regime applies - that answer tells you whether your certification set is enough.',
+ evt:'Hall 15 · 15162, inside the CN pavilion footprint. One of the few same-pavilion conversations on this board that is a buyer rather than a rival.'},
+
+{id:"cnoociraq",t:"2",nm:"CNOOC Iraq Limited",loc:"Hall 9 · 9434",vf:false,ev:"own",ct:"Iraq · CNOOC",fit:"ed",rd:[0,2,3],short:"CNOOC Iraq",
+ em:"contact withheld in this sample",web:"https://cnoocinternational.com/",
+ acc:'Registered to Iraq in the exhibitor file, Hall 9 · 9434, with published contact <b>contact withheld in this sample</b> - an Iraq-domiciled mailbox, which means the stand is staffed by the operating company rather than by group corporate affairs.',
+ proj:'CNOOC\'s Iraqi operating entity, part of CNOOC International. Operator-side, so it raises requisitions directly rather than through an EPC.',
+ dem:'Iraq is the Gulf market where Chinese operators hold field positions and where Chinese equipment is already the default rather than the exception. For a manufacturer whose certification set is strong on API and weaker on European notified-body approvals, Iraq is the lower-friction entry and the reference list that later unlocks the UAE.',
+ why:'Tier 2 on value, Tier 1 on realism. Many Chinese exhibitors spend ADIPEC failing to reach ADNOC when the achievable order sits two halls away in an Iraqi operating company.',
+ ice:'“Which of your field packages are tendered out of Basra and which out of Beijing? And which standard governs - API, or an operator spec of your own?”',
+ ask:'Ask for the local content rule in Iraq for your category and the registration route into their supplier system.',
+ evt:'Hall 9 · 9434. Hall 9 also holds Samsung E&amp;A at 9420 - two conversations, one aisle.'},
+
+/* ============ 1 · International EPC holding Gulf backlog ============ */
+{id:"maire",t:"1",nm:"MAIRE (Tecnimont)",loc:"Hall 5 · 5240",vf:false,ev:"own",ct:"Italy",fit:"e",rd:[1,1,5],short:"MAIRE",
+ em:"contact withheld in this sample",web:"https://www.groupmaire.com/en/",
+ acc:'Co-exhibitor on the shared mega-stand <b>Hall 5 · 5240</b>, which the exhibitor file shows carrying fifteen companies around ARDECO as main exhibitor - Worley, Linde, Descon, TAQANA, Conpipe, Grupo Cunado and others included. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Two business units: Integrated E&amp;C Solutions, and Sustainable Technology Solutions. Around 50 countries, roughly 11,200 people, listed in Milan. Downstream, chemicals and fertilizers are the core.',
+ dem:'In August 2026 Tecnimont, MAIRE\'s E&amp;C unit, was reported as winner of <b>$4.3bn</b> for <b>phase three at Ruwais</b> under ADNOC Gas - expansion of an existing NGL plant, a new fractionation train, and added units to recover propane, butane and condensate. That is the largest single award in the ADNOC Gas phase-two round, larger than Wison\'s Habshan package.',
+ why:'Tier 1, inner ring: a fresh $4.3bn downstream award with a fractionation train in it, and a stand that is physically shared with Worley, Linde and Descon. The highest conversations-per-metre on the whole floor.',
+ ice:'“Ruwais phase three was announced in August with a new fractionation train. Is the vendor list for the column internals and exchanger packages still open to new qualification?”',
+ ask:'Ask for the Milan or Abu Dhabi procurement contact for the Ruwais package specifically, and whether a Chinese-manufactured item needs a European notified-body certificate on top of ASME.',
+ evt:'Hall 5 · 5240. Budget forty minutes for this stand alone - four separate target companies stand on it.'},
+
+{id:"wood",t:"1",nm:"Wood",loc:"Hall 6 · 6350 · also Hall AI · AI P33",vf:false,ev:"own",ct:"United Kingdom",fit:"e",rd:[1,1,5],short:"Wood",
+ em:"contact withheld in this sample",web:"https://www.woodgroup.com/",
+ acc:'Two records in the exhibitor file: Hall 6 · 6350 with contact <b>contact withheld in this sample</b>, and a second presence in Hall AI · AI P33 with <b>contact withheld in this sample</b>. Two stands means two different teams - the AI zone one is digital, the Hall 6 one is the projects business.',
+ proj:'Consulting, engineering and project delivery across energy and materials.',
+ dem:'Wood holds <b>$2.8bn of EPCM</b> for the <b>Habshan</b> facility under phase one of ADNOC Gas\'s Rich Gas Development project, part of the <b>$5bn</b> phase-one package approved in June 2025. EPCM is the critical distinction for a manufacturer: Wood specifies and procures <i>on the owner\'s behalf</i>, so the vendor list it writes becomes ADNOC\'s vendor list. Phase one also earmarked <b>$1.1bn</b> for Asab and Buhasa upgrades with <b>no contractor publicly named</b> - an open gap, not an award.',
+ why:'Tier 1 inner ring because an EPCM holder is the single highest-leverage target in any supplier\'s floor plan. Getting specified by Wood at Habshan is worth more than winning one order.',
+ ice:'“Wood holds EPCM at Habshan and the $1.1bn Asab and Buhasa scope still has no named contractor. Is your team carrying that too?”',
+ ask:'Ask how a new vendor gets added to an EPCM vendor list mid-project, and who signs that off - the EPCM or the owner.',
+ evt:'Hall 6 · 6350, and the AI zone stand separately. Hall 6 also has Saipem at 6234, Bapco Energies at 6110 and Lamprell at 6210.'},
+
+{id:"petrofac",t:"1",nm:"Petrofac",loc:"Hall 12 · 12640",vf:false,ev:"own",ct:"UAE",fit:"e",rd:[1,2,4],short:"Petrofac",
+ em:"contact withheld in this sample",web:"https://www.petrofac.com/",
+ acc:'Hall 12 · 12640, main exhibitor, published contact <b>contact withheld in this sample</b>. Hall 12 also holds Wison at 12113 - the two are a single walk.',
+ proj:'Design, build and operate energy facilities; engineering plus consultancy.',
+ dem:'Petrofac and Kent were <b>jointly awarded $1.2bn</b> for work at the <b>Das Island</b> liquefaction site under phase one of ADNOC Gas\'s Rich Gas Development project. Das Island is offshore-logistics constrained, which raises the premium on packaged, pre-assembled and skid-mounted supply over loose material.',
+ why:'Tier 1 on backlog, second ring on timing: phase-one procurement is further along than the phase-two awards announced in August 2026. Still worth the walk because the same team will bid the next round.',
+ ice:'“Das Island is a barge-and-crane problem before it is a process problem. How much of the phase-one scope is going out as skidded packages rather than bulk?”',
+ ask:'Ask for the packaging strategy and who qualifies skid vendors. Then ask what they expect to bid next in the RGD programme.',
+ evt:'Hall 12 · 12640, one aisle from Wison at 12113.'},
+
+{id:"kent",t:"2",nm:"Kent",loc:"Hall 8 · 8230 · also Hall AI · AI P9",vf:false,ev:"own",ct:"UAE",fit:"e",rd:[1,2,3],short:"Kent",
+ em:"contact withheld in this sample",web:"https://kentplc.com/",
+ acc:'Hall 8 · 8230 in the UK pavilion block with contact <b>contact withheld in this sample</b>, plus a separate record for Kent International Arabia Limited at Hall AI · AI P9. Hall 8 also holds Sinopec Middle East Office at 8210.',
+ proj:'Integrated energy services; design, build and maintain, across conventional, low-carbon and renewable.',
+ dem:'Kent holds the <b>$1.2bn Das Island</b> scope jointly with Petrofac under RGD phase one. Kent is the smaller partner of the two, which in practice makes its procurement team more reachable and its vendor list easier to join.',
+ why:'Tier 2 by backlog size, but the access asymmetry is favourable: same project, shorter queue.',
+ ice:'“You and Petrofac share the Das Island scope. Do you run separate vendor lists or one joint one?”',
+ ask:'Ask which disciplines Kent procures itself on the joint scope, and request the vendor pre-qualification form for those.',
+ evt:'Hall 8 · 8230 - and Sinopec is twenty metres away at 8210.'},
+
+{id:"worley",t:"2",nm:"Worley",loc:"Hall 5 · 5240",vf:false,ev:"own",ct:"UAE · Australia",fit:"e",rd:[1,2,4],short:"Worley",
+ em:"contact withheld in this sample",web:"https://www.worley.com/",
+ acc:'Co-exhibitor on the shared Hall 5 · 5240 stand. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Own description: full EPC and EPCM, single or multiple phases, concept to asset operation and maintenance; over 50 years in energy, chemicals and resources; AI-enabled delivery.',
+ dem:'No ADNOC Gas RGD package was publicly attributed to Worley in the 2025 or 2026 award rounds covered by this board. Worley earns its place on the EPCM side - it writes specifications and vendor lists across the UAE and Saudi downstream base, and specification entry is a slower but more durable asset than a single order.',
+ why:'Tier 2, second ring. Rated on specification influence rather than on a named award. Stating that honestly is the point: this board does not invent a contract to justify a meeting.',
+ ice:'“You run EPCM as well as EPC. On the EPCM scopes, how does a vendor get onto the list you hand the client?”',
+ ask:'Ask for the technical qualification route, not the commercial one. Specification first, orders later.',
+ evt:'Hall 5 · 5240, same stand as MAIRE, Linde, Descon and TAQANA.'},
+
+{id:"samsung",t:"2",nm:"Samsung E&amp;A",loc:"Hall 9 · 9420",vf:false,ev:"own",ct:"South Korea",fit:"e",rd:[1,2,4],short:"Samsung E&A",
+ em:"contact withheld in this sample",web:"https://www.samsungena.com/en",
+ acc:'Hall 9 · 9420, main exhibitor. Published contact is a shared regional sales mailbox, <b>contact withheld in this sample</b> - which means the stand, not the inbox, is where a relationship starts.',
+ proj:'Own description: total solutions provider across hydrocarbon, advanced tech and new energy; full EPC through to long-term O&amp;M; <b>more than 1,600 projects</b> delivered over five decades.',
+ dem:'Korean EPC contractors are the most demanding qualifiers of Chinese equipment in the Gulf and also the largest volume buyers of it, because their bid models depend on Asian supply chains to stay competitive against Chinese EPCs. The qualification process is long and document-heavy; once passed it transfers across projects and countries.',
+ why:'Tier 2, second ring. High eventual volume, slow entry. Worth starting now precisely because it will not close this year.',
+ ice:'“Your bids compete directly with Chinese EPCs now. Where does Chinese-manufactured equipment still fail your qualification, and on what document?”',
+ ask:'Ask for the vendor qualification checklist for your category and the name of the engineer who signs technical approval.',
+ evt:'Hall 9 · 9420, same hall as CNOOC Iraq at 9434.'},
+
+{id:"saipem",t:"2",nm:"Saipem",loc:"Hall 6 · 6234",vf:false,ev:"own",ct:"Italy",fit:"ey",rd:[1,3,4],short:"Saipem",
+ em:"contact withheld in this sample",web:"",
+ acc:'Hall 6 · 6234, Italy pavilion block, main exhibitor. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Offshore and onshore EPC and EPCI, with its own fabrication and installation fleet.',
+ dem:'Offshore EPCI contractors buy differently from onshore EPCs: the controlling constraint is the installation window and the vessel schedule, so delivery certainty beats unit price. For a Chinese manufacturer this is the harder sell and the better margin.',
+ why:'Tier 2, third ring. No publicly attributed ADNOC Gas RGD package in this board\'s source set, so the rating is based on sustained Gulf offshore presence, not on a named award.',
+ ice:'“On offshore scopes the vessel schedule sets the price of a late delivery. What penalty regime does a new vendor have to accept to be considered?”',
+ ask:'Ask what delivery guarantee structure gets a first order placed. That answer prices the whole relationship.',
+ evt:'Hall 6 · 6234 - with Wood at 6350, Lamprell at 6210 and Bapco Energies at 6110, Hall 6 is a four-target hall.'},
+
+{id:"lamprell",t:"2",nm:"Lamprell Energy",loc:"Hall 6 · 6210",vf:false,ev:"own",ct:"UAE",fit:"y",rd:[1,2,3],short:"Lamprell",
+ em:"contact withheld in this sample",web:"",
+ acc:'Co-exhibitor at Hall 6 · 6210. Published contact <b>contact withheld in this sample</b>.',
+ proj:'UAE fabrication yards - jackets, topsides, modules, rigs - plus renewables fabrication.',
+ dem:'A yard inside the UAE is the ICV-compliant route for material that is manufactured abroad: the fabrication value is counted locally, so the client\'s country-value scoring is satisfied by the yard while the components can still be imported. For a Chinese supplier that is the cleanest answer to the ICV problem, and it does not require setting up a UAE factory.',
+ why:'Tier 2 with strategic weight above its order size. Lamprell is a route around the single biggest structural barrier facing every Chinese exhibitor on this floor.',
+ ice:'“Your yard carries the local-content weighting. Does imported material inside a UAE-fabricated module keep your ICV score intact?”',
+ ask:'Ask for the material categories they buy directly versus those the client nominates. The directly bought list is your entry.',
+ evt:'Hall 6 · 6210.'},
+
+{id:"descon",t:"2",nm:"Descon",loc:"Hall 5 · 5240",vf:false,ev:"own",ct:"UAE",fit:"yi",rd:[1,2,3],short:"Descon",
+ em:"contact withheld in this sample",web:"",
+ acc:'Co-exhibitor on the shared Hall 5 · 5240 stand. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Engineering, fabrication and plant maintenance contractor with a long UAE and Gulf operating history.',
+ dem:'Maintenance and turnaround contractors buy continuously rather than in project waves, and they buy to replace rather than to design. That makes them the fastest first order available to a new entrant: the specification already exists, the item has been bought before, and the only question is price, certification and lead time.',
+ why:'Tier 2. Low ticket value per order, shortest path to a first reference in the UAE - and a UAE reference is what every subsequent conversation on this floor will ask for.',
+ ice:'“On turnaround scopes you are replacing to an existing spec. Which replacement items do you still import from Europe on lead times you dislike?”',
+ ask:'Ask for a trial order on one replacement line, with their inspection at your works. Small, fast, and it creates the reference.',
+ evt:'Hall 5 · 5240.'}
+];
+
+D.push(
+
+/* ============ 2 · Asset owners & licensors ============ */
+{id:"adnoc",t:"1",nm:"ADNOC",loc:"Atrium · A210 · also Hall 16 · 16445 and Hall AI · AI M17",vf:false,ev:"own",ct:"UAE",fit:"di",rd:[2,3,5],short:"ADNOC",
+ em:"contact withheld in this sample",web:"https://www.adnoc.ae/",
+ acc:'Three separate records in the exhibitor file: <b>Atrium · A210</b> (corporate, contact <b>contact withheld in this sample</b>), <b>Hall 16 · 16445</b> (contact <b>contact withheld in this sample</b>) and <b>Hall AI · AI M17</b>. ADNOC Technical Academy is separately at Concourse · CN46. There is no single ADNOC stand to queue at - there are three, with different staff and different purposes.',
+ proj:'Tagline on the file: “Maximum Energy Minimum Emissions”. For suppliers the relevant machinery is the Supplier Hub, the approved vendor list and the In-Country Value programme.',
+ dem:'ADNOC Gas alone has moved roughly <b>$13bn of EPC</b> through the Rich Gas Development programme in two public rounds - <b>$5bn</b> phase one (June 2025: Wood $2.8bn Habshan EPCM, Petrofac and Kent $1.2bn Das Island, $1.1bn Asab and Buhasa unassigned) and <b>$8.2bn</b> phase two (August 2026: Wison $3.9bn Habshan, Tecnimont $4.3bn Ruwais). Separately, a <b>$6.2bn</b> FID in July 2026 for the offshore Umm Shaif Gas Cap, with package four going to McDermott at <b>more than $1bn</b>. The equipment money is real; almost none of it is placed by ADNOC directly.',
+ why:'Rated Tier 1 for weight and the third ring for timing - the two statements are not in conflict. ICV certification must be renewed annually and is scored by ADNOC-approved certifying bodies; a supplier without it can still bid but is scored zero on that criterion. That is a months-long process, not a show-floor conversation. Treat the ADNOC stands as the place to collect the process, and the EPC stands as the place to collect the order.',
+ ice:'“We are working through ICV certification. Which of our categories does ADNOC buy directly, and which go entirely through the EPC contractor\'s vendor list?”',
+ ask:'Ask for the Supplier Hub registration route for your category code and the name of the ICV-approved certifying body they prefer. Do not ask for a tender.',
+ evt:'Atrium · A210 for corporate, Hall 16 · 16445 for the operational team. Go to Hall 16 - the Atrium stand is built for ministers and media.',
+ ppl:'ADNOC leadership appears across the Strategic Conference programme; the published speaker list for ADIPEC 2026 names 20 early-confirmed speakers including UAE Energy Minister Suhail Al Mazrouei. Session-level mapping is not published in the exhibitor file and is not claimed here.'},
+
+{id:"xrg",t:"2",nm:"XRG",loc:"Atrium · A110",vf:false,ev:"own",ct:"UAE",fit:"d",rd:[2,4,4],short:"XRG",
+ em:"contact withheld in this sample",web:"https://www.xrg.com/en/contact",
+ acc:'Atrium · A110, main exhibitor, published contact <b>contact withheld in this sample</b>, active LinkedIn page.',
+ proj:'Own description: an international investment company wholly owned by ADNOC with an enterprise value of <b>over $150bn</b>, investing across natural gas, chemicals and scalable energy solutions that power AI and industry globally; operating and non-operating interests in assets and companies.',
+ dem:'XRG buys companies and asset positions, not valves. It belongs on a manufacturer\'s board as a <i>direction indicator</i>: where XRG takes a position, EPC work and then equipment purchasing follow eighteen to thirty-six months later. Gas and chemicals, and power for AI and industry, is the published direction.',
+ why:'Tier 2, outer ring - deliberately. This is the one target on the board where the correct action this November is to listen, note which geographies and molecules are named, and point next year\'s sales plan at them.',
+ ice:'“Gas, chemicals and power for AI - which of those three will convert into new-build plant first, and in which country?”',
+ ask:'Ask nothing commercial. Ask where the next build is, and write down the answer.',
+ evt:'Atrium · A110, next to ADNOC at A210 and Occidental at A120.'},
+
+{id:"borouge",t:"2",nm:"Borouge International",loc:"Hall 5 · 5352",vf:false,ev:"own",ct:"UAE",fit:"de",rd:[2,3,3],short:"Borouge",
+ em:"contact withheld in this sample",web:"",
+ acc:'Hall 5 · 5352, main exhibitor, published contact <b>contact withheld in this sample</b>. Same hall as the 5240 mega-stand, so one walk covers both.',
+ proj:'Polyolefins producer in Ruwais - polyethylene and polypropylene - operating continuous process plant.',
+ dem:'Petrochemical producers run on turnaround cycles, and a turnaround is a replacement purchase against an existing specification: exchangers, bundles, valves, rotating spares, instrumentation. The purchase is predictable in kind and in timing even when the tender itself is private, which is why turnaround-driven demand is the most forecastable demand in the sector.',
+ why:'Tier 2, third ring. The order is reachable without an EPC in the middle, but requires passing the plant\'s own technical review and, for ADNOC-group entities, the ICV scoring.',
+ ice:'“Which equipment families are on your next turnaround replacement list, and how far ahead do you place those orders?”',
+ ask:'Ask for the turnaround calendar window and the category buyer. Both are usually freely given, and both are what forecasting actually needs.',
+ evt:'Hall 5 · 5352 - thirty metres from MAIRE, Worley, Linde and Descon on 5240.'},
+
+{id:"bapco",t:"2",nm:"Bapco Energies",loc:"Hall 6 · 6110",vf:false,ev:"own",ct:"Bahrain",fit:"d",rd:[2,2,3],short:"Bapco",
+ em:"contact withheld in this sample",web:"",
+ acc:'Hall 6 · 6110, main exhibitor, published contact <b>contact withheld in this sample</b>.',
+ proj:'Bahrain\'s energy holding: Bapco Refining, Bapco Upstream, Tatweer, Banagas, Bahrain LNG.',
+ dem:'Bahrain is the one Gulf buyer that publishes its intentions in a document you can download. Bapco\'s procurement plan on the Bahrain Tender Board site lists forward tenders by quarter and by item - including heat exchanger components for named units and metallic tubes for exchangers, furnaces and air coolers as a prequalification. The Tender Board\'s 2025 annual report records <b>790 tenders and auctions published</b> and <b>1,930 awarded or overseen</b> across <b>69 purchasing authorities</b> that published plans. No category breakdown is given, so no heat-exchanger share can be derived from it - stated here as a limit, not filled with an estimate.',
+ why:'Tier 2 but the highest evidence quality on this board: a named buyer, named items, named quarters, in a public document. For a manufacturer entering the Gulf, Bahrain is where the first winnable public tender actually is.',
+ ice:'“Your procurement plan lists exchanger components and tube prequalification by quarter. Is the prequalification still open for new manufacturers?”',
+ ask:'Ask for the prequalification route and the Tender Board registration steps. This is the one conversation on the floor that can convert into a bid document.',
+ evt:'Hall 6 · 6110, same hall as Wood, Saipem and Lamprell.'},
+
+{id:"honeywell",t:"3",nm:"Honeywell Technologies",loc:"Hall 4 · 4150 · also Hall AI · AI S10",vf:false,ev:"own",ct:"UAE",fit:"de",rd:[2,4,3],short:"Honeywell",
+ em:"contact withheld in this sample",web:"https://www.honeywell.com/ae/en",
+ acc:'Two records: Hall 4 · 4150 and Hall AI · AI S10, both with published contact <b>contact withheld in this sample</b>.',
+ proj:'Process technology licensor and automation supplier. Hall 4 is the technology and services hall - Baker Hughes 3432 is next door in Hall 3, TechnipFMC at 4420, Schlumberger at 4330, Weatherford at 4340.',
+ dem:'A licensor\'s influence runs through the process guarantee: where the licensed technology sets the duty, the licensor nominates or vetoes equipment. For some equipment families the licensor\'s acceptance is a harder gate than the EPC\'s and more durable, because it carries across every plant built on that licence.',
+ why:'Tier 3, outer ring. Slow, technical, and worth starting only if your product sits inside a licensed process unit. If it does, this is the most valuable approval you will ever hold.',
+ ice:'“On licensed units, which equipment items do you nominate and which do you leave to the EPC?”',
+ ask:'Ask whether a technology-acceptance route exists for new manufacturers and what test data it requires.',
+ evt:'Hall 4 · 4150.'},
+
+{id:"linde",t:"3",nm:"Linde",loc:"Hall 5 · 5240",vf:false,ev:"own",ct:"UAE",fit:"de",rd:[2,4,3],short:"Linde",
+ em:"contact withheld in this sample",web:"",
+ acc:'Co-exhibitor on the shared Hall 5 · 5240 stand. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Industrial gases and process plant engineering - and, through the engineering arm, a licensor and a plant builder at once.',
+ dem:'Cryogenic and gas-processing scopes carry the strictest material and testing requirements in the industry, and the approved manufacturer lists are short. Entry is slow and the barrier is documentary rather than commercial - which is an advantage for a manufacturer with a complete certification set and a disadvantage for one without.',
+ why:'Tier 3, outer ring. Listed because the stand is already on your Hall 5 route and the conversation costs you ten minutes you were going to spend walking anyway.',
+ ice:'“Where does a new manufacturer usually fail your approval - the material certificate, the test record, or the welding qualification?”',
+ ask:'Ask for the gap list. One honest answer here saves a year of guessing.',
+ evt:'Hall 5 · 5240.'},
+
+/* ============ 3 · China cohort on the floor ============ */
+{id:"cnpav",t:"x",nm:"The CN pavilion itself - 260 Chinese exhibitors",loc:"Halls 13, 10, 15, 12, 16",vf:false,ev:"own",ct:"China",fit:"",rd:[3,1,5],short:"CN pavilion",
+ em:"",web:"",
+ acc:'Counted directly from the ADIPEC exhibitor file: <b>260 records registered to China</b>, of which <b>227 sit in the CN pavilion</b> block and 244 are main exhibitors with 16 co-exhibitors. Distribution: <b>Hall 13 - 114</b>, <b>Hall 10 - 51</b>, <b>Hall 15 - 42</b>, <b>Hall 12 - 20</b>, <b>Hall 16 - 11</b>, with single-digit presence in Halls 1, 3, 4, 5, 9, 11 and the AI zone. The official event figure is 2,250+ exhibiting companies and 30 country pavilions, so China is the largest national cohort after the UAE\'s 546.',
+ proj:'Product mix inside the Chinese cohort, by keyword across company name, tagline and description: <b>pipe, tube and fittings 48</b>, <b>drilling and oilfield equipment 45</b>, <b>steel and fabrication 37</b>, <b>valves 27</b>, <b>instrumentation and automation 15</b>, <b>pumps 12</b>, coating and corrosion 9, pressure vessels and tanks 6, electrical 5, compressors 3, heat transfer 3.',
+ dem:'This entry is not a target. It is the measurement of the problem. If you make line pipe, there are 47 other companies on this floor making line pipe, most of them within a hundred metres of your stand. The buyers are in Halls 4 to 9, the Atrium and Hall 11 - none of which is in the CN pavilion footprint. The default behaviour of a Chinese exhibitor at ADIPEC is to stand in Hall 13 and wait, and the default outcome is to meet other Chinese manufacturers.',
+ why:'Shown as a faded blip because this is reconnaissance, not opportunity. Its position in the inner ring is deliberate: the competitive pressure is live now, in the same aisle, for four days.',
+ ice:'',
+ ask:'The action is not a conversation. It is a decision: how many hours of the four days are spent standing at your own stand, and how many are spent walking to Halls 4 to 9, 11 and the Atrium. This board exists to make that allocation deliberate.',
+ evt:'Walking times from the Hall 13 CN block: Hall 12 is adjacent, Hall 11 and Hall 15 are one hall away, Hall 5 and Hall 6 are a cross-venue walk, the Atrium is at the far end. Plan the day around two long walks, not six.'},
+
+{id:"changlong",t:"x",nm:"Qingdao Changlong Heavy Equipment (CHLHE)",loc:"Hall 15 · 15190",vf:false,ev:"own",ct:"China · Qingdao",fit:"",rd:[3,2,3],short:"CHLHE",
+ em:"contact withheld in this sample",web:"www.chlhe.com",
+ acc:'CN pavilion, Hall 15 · 15190. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Own description: <b>Class A1 licence</b> for the design and manufacture of large-scale high-pressure pressure vessels; five business segments including the Pingdu and Linkong production bases, a rail transit branch, the Qingdao R&amp;D centre and the Jincheng Yangnuo Heat Transfer Technology Institute.',
+ dem:'Relevant to this board for two reasons. First, as the benchmark a Chinese pressure-equipment maker is measured against on this floor - A1 licence plus an in-house heat transfer institute is a strong certification story. Second, Qingdao is where McDermott\'s partner yard QMW will fabricate package four of the Umm Shaif topside, which puts heavy-equipment capability in Shandong directly in the path of ADNOC money.',
+ why:'Faded blip: peer, not prospect. Carried because knowing the certification level of the strongest companies in your own pavilion sets the floor for what you must be able to show a buyer.',
+ ice:'',
+ ask:'Read their stand, not their price list: which approvals they lead with tells you which approvals Gulf buyers are currently asking Chinese suppliers for.',
+ evt:'Hall 15 · 15190, inside the CN footprint.'},
+
+{id:"changbao",t:"x",nm:"Jiangsu Changbao Steel Tube",loc:"Hall 10 · 10552",vf:false,ev:"own",ct:"China · Changzhou",fit:"",rd:[3,2,3],short:"Changbao",
+ em:"contact withheld in this sample",web:"http://www.cbsteeltube.com/",
+ acc:'CN pavilion, Hall 10 · 10552. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Own description: leading Chinese manufacturer of seamless pipes, specialising in <b>OCTG, line pipe, boiler tubes and mechanical pipe</b> for global markets.',
+ dem:'Sits in the most crowded category in the Chinese cohort - 48 of the 260 Chinese exhibitors describe pipe, tube or fittings. Hall 10 holds 51 Chinese exhibitors and also Jiangsu Changbao\'s direct neighbours in seamless tube, plus L&amp;T Valves at 10213 and JGC at 10710.',
+ why:'Faded blip: peer. Useful as the price and lead-time reference point your own quotes will be compared against inside the same hall.',
+ ice:'',
+ ask:'Nothing to ask. Note the category density and build your differentiation on certification, inspection access and delivery guarantee rather than on price.',
+ evt:'Hall 10 · 10552.'},
+
+{id:"lixin",t:"x",nm:"Lixin Valve Group",loc:"Hall 16 · 16584",vf:false,ev:"own",ct:"China · Wenzhou",fit:"",rd:[3,3,2],short:"Lixin",
+ em:"contact withheld in this sample",web:"",
+ acc:'CN pavilion, Hall 16 · 16584. Published contact <b>contact withheld in this sample</b>.',
+ proj:'Valve manufacturer from Wenzhou, the densest valve-making cluster represented at the show.',
+ dem:'27 of the 260 Chinese exhibitors are valve makers. Hall 16 is also where ADNOC keeps its operational stand at 16445 and Chiyoda sits at 16455 - so the valve cluster in Hall 16 is, unusually, in the same hall as a buyer and an EPC.',
+ why:'Faded blip: peer. Carried mainly to make the Hall 16 geography visible - a Chinese manufacturer in Hall 16 is closer to an ADNOC operational team than most of the CN pavilion will ever get.',
+ ice:'',
+ ask:'If your stand is in Hall 16, the ADNOC team at 16445 and Chiyoda at 16455 are a two-minute walk. That is the cheapest buyer access anyone in the Chinese cohort has.',
+ evt:'Hall 16 · 16584.'}
+);
+
+/* ---------------- outreach letters ---------------- */
+const SIG="Best regards,\n[Your name], [title]\n[Company name] - [city], China\n[product family] · [key certifications: ASME / API / PED]\n[direct line] · [website]";
+const SIGCN="顺颂商祺\n[姓名]，[职务]\n[公司名称] - 中国[城市]\n[产品线] · [主要资质：ASME / API / PED]\n[直线电话] · [网址]";
+const M=[
+{to:"Wison Engineering - Habshan phase two",ad:"contact withheld in this sample",
+ s:"哈布尚二期长周期设备包 - ADIPEC 11月2日至5日，12馆12113展位",
+ b:`吕先生，您好：
+
+贵公司于今年八月获得阿布扎比国家石油天然气公司（ADNOC Gas）富气开发项目二期哈布尚装置的EPC合同，公开报道金额约为39亿美元，贵公司公告口径为约40.4亿美元（27.22亿元人民币）。我们注意到项目范围中包含新建大型天然气处理系列装置及220千伏开关站。
+
+我们是[产品线]制造商，具备[资质]，为[参考客户]供货。此次ADIPEC我们的展位在[馆/展位号]。
+
+想请教一个具体问题，不需要会议也可以回复：二期的长周期设备包是否已经完成定点，还是仍在询价阶段？如果仍有空间，请告知相应品类的采购负责人姓名，我们按贵公司的供应商资格流程提交资料。
+
+如果方便当面谈，11月2日或3日上午我们可以到12馆12113展位，二十分钟即可。
+
+${SIGCN}
+
+- English summary -
+You were reported in August 2026 as winner of the EPC contract for phase two of ADNOC Gas's Rich Gas Development project at Habshan, at approximately $4.04bn. One question: are the long-lead equipment packages already placed, or still at enquiry stage? If still open, the name of the category buyer would be enough. We are at ADIPEC and can come to Hall 12 · 12113 on 2 or 3 November, twenty minutes.`},
+
+{to:"CPTDC - vendor registration",ad:"contact withheld in this sample",
+ s:"供应商入册咨询 - ADIPEC 11馆11460展位",
+ b:`您好：
+
+我们是[产品线]制造商，[城市]，[成立年份]年成立，具备[资质]。此次ADIPEC参展位置为[馆/展位号]。
+
+中油工程（CPECC）自今年三月开始执行ADNOC Onshore东南区外围设施项目，七月已有分包陆续发出。我们想了解的是设备与材料侧：
+
+1. 该类海外项目中，哪些品类仍通过中油技开（CPTDC）集中采购，哪些由项目所在地分包自行采购？
+2. 我们这一品类的供应商入册流程与所需资料清单，以及对应的品类采购负责人。
+
+这两个问题的答复就足够，不必安排正式会议。如方便，我们可于11月2日至5日任一天到11馆11460展位拜访，十五分钟。
+
+${SIGCN}
+
+- English summary -
+Two questions only: which material categories on CNPC/CPECC overseas projects are still bought centrally through CPTDC rather than locally subcontracted, and what the vendor registration pack and category buyer are for our product family. Hall 11 · 11460, fifteen minutes on any day.`},
+
+{to:"Wood - EPCM vendor list at Habshan",ad:"contact withheld in this sample",
+ s:"Hall 6 / 6350 - one question about the Habshan EPCM vendor list",
+ b:`Dear Steph,
+
+Wood holds the EPCM scope at Habshan under phase one of ADNOC Gas's Rich Gas Development programme - $2.8bn of the $5bn phase-one package approved in June 2025.
+
+We manufacture [product family] in [city], China, to [certifications], and we supply [reference clients]. We are exhibiting at ADIPEC at [hall / stand].
+
+I am not writing to ask for a tender. On an EPCM scope the vendor list you hand the client is the list that matters, so my question is narrower:
+
+How does a manufacturer get added to an EPCM vendor list once a project is running, and who signs that off - Wood, or the owner?
+
+A one-line answer would be genuinely useful. If it is easier in person, we can come to Hall 6 · 6350 for fifteen minutes on any day of the show.
+
+One related question if you have a moment: the phase-one release earmarked $1.1bn for the Asab and Buhasa upgrades without naming a contractor. Is that scope with your team as well?
+
+${SIG}`},
+
+{to:"Lamprell - ICV through a UAE yard",ad:"contact withheld in this sample",
+ s:"Hall 6 / 6210 - material supply into UAE-fabricated modules",
+ b:`Dear Mr Yoshitomi,
+
+We manufacture [product family] in China, to [certifications], and we are exhibiting at ADIPEC at [hall / stand].
+
+My question is about structure rather than price. ADNOC scores In-Country Value, and an uncertified foreign supplier is scored zero on that criterion. A UAE fabrication yard appears to change that arithmetic, because the fabrication value is generated locally.
+
+So, two things:
+
+1. Does imported material incorporated into a module fabricated at your yard keep your own ICV position intact?
+2. Which material categories do you buy directly, and which are nominated by the client?
+
+The second list is where we would want to be, and I would rather know now than guess.
+
+We can come to Hall 6 · 6210 at any time during the four days. Fifteen minutes.
+
+${SIG}`},
+
+{to:"Bapco Energies - published procurement plan",ad:"contact withheld in this sample",
+ s:"Hall 6 / 6110 - prequalification against your published procurement plan",
+ b:`Dear Reem,
+
+Bapco's forward procurement plan on the Bahrain Tender Board site lists items by quarter, including heat exchanger components for named units and a prequalification for metallic tubes for exchangers, furnaces and air coolers. That is more than any other Gulf buyer publishes, and it is the reason we are writing to Bahrain before the UAE.
+
+We manufacture [product family] in [city], China, to [certifications], with [reference clients]. We are exhibiting at ADIPEC at [hall / stand].
+
+Two questions:
+
+1. Is the prequalification for that category still open to manufacturers not currently registered?
+2. What are the registration steps on the Tender Board side, and is a local agent required or merely usual?
+
+If it is easier face to face, we can come to Hall 6 · 6110 for fifteen minutes on any day.
+
+${SIG}`}
+];
+
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(o=>o.classList.remove("on"));
+  b.classList.add("on");
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));
+  document.getElementById("p-"+b.dataset.tab).classList.add("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(b.dataset.tab==="signal") sgap();
+}));
+
+document.querySelectorAll(".ctlbar button[data-f]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll('.ctlbar button[data-f="'+b.dataset.f+'"]').forEach(o=>o.classList.remove("on"));
+  b.classList.add("on"); st[b.dataset.f]=b.dataset.v; render();
+}));
+
+function vis(){
+  return D.filter(d=>{
+    if(st.tier!=="all" && d.t!==st.tier) return false;
+    if(st.fit!=="all" && !d.fit.includes(st.fit)) return false;
+    return true;
+  });
+}
+
+function render(){
+  const list=vis();
+  document.getElementById("tcount").innerHTML="<span>"+list.length+"</span> of "+D.length;
+  document.getElementById("tlist").innerHTML=list.map(d=>{
+    const[tc,tl]=TT[d.t], [ec,el]=EVT[d.ev];
+    const s=S[d.id]&&S[d.id].s?S[d.id].s:"none";
+    return '<button class="tli'+(st.sel===d.id?" on":"")+'" data-id="'+d.id+'">'+
+      '<div class="li-nm">'+d.nm+'</div><div class="li-sub">'+
+      '<span class="pill '+tc+'" style="font-size:9.5px;padding:1px 6px">'+d.t.toUpperCase()+'</span>'+
+      '<span class="ev '+ec+'">'+el+'</span>'+
+      (d.warm?'<span class="warmbadge">warm</span>':'')+
+      (s!=="none"?'<span>'+ST[s]+'</span>':'')+
+      '</div></button>';
+  }).join("")||'<div style="padding:16px;color:var(--muted);font-size:14px">Nothing matches that filter.</div>';
+  document.querySelectorAll(".tli").forEach(b=>b.addEventListener("click",()=>{ st.sel=b.dataset.id; render(); }));
+  document.getElementById("vizT").textContent=list.length+" targets by distance to a deal";
+  radar(list);
+  detail();
+  const done=Object.values(S).filter(x=>x&&x.s&&x.s!=="none").length;
+  document.getElementById("prog").textContent=done?done+" of "+D.length+" actioned":"";
+}
+
+function detail(){
+  const el=document.getElementById("detail");
+  const d=D.find(x=>x.id===st.sel);
+  if(!d){ el.innerHTML='<div style="color:var(--muted);font-size:14px;padding:4px">Pick a target from the list, or a blip on the chart.</div>'; return; }
+  const[tc,tl]=TT[d.t], [ec,el2]=EVT[d.ev];
+  const fits=d.fit.split("").map(c=>FT[c]?'<span class="f '+FT[c][0]+'">'+FT[c][1]+'</span>':"").join("");
+  const r=d.rd, cur=S[d.id]||{};
+  el.innerHTML=
+   '<div class="dh"><h4>'+d.nm+'</h4><span class="pill '+tc+'">'+tl+'</span><span class="ev '+ec+'">'+el2+'</span>'+
+     (d.warm?'<span class="warmbadge">warm introduction</span>':'')+'</div>'+
+   '<div class="dloc" style="margin-top:4px">'+d.loc+(d.vf?' <span class="vf">VERIFY</span>':'')+' · '+d.ct+
+     ' · <span class="muted">'+SECT[r[0]]+' · '+RING[r[1]-1]+' · scale '+r[2]+'/5</span></div>'+
+   '<div class="fits">'+fits+'</div>'+
+   (d.warmtxt?'<div class="warmbox"><span class="lb">Warm route in</span>'+d.warmtxt+'</div>':'')+
+   '<div class="fld"><span class="lb">Access today</span>'+d.acc+'</div>'+
+   '<div class="fld"><span class="lb">What they hold</span>'+d.proj+'</div>'+
+   '<div class="dem"><span class="lb">Demand read and the numbers behind it</span>'+d.dem+'</div>'+
+   '<div class="fld"><span class="lb">Why this rating</span>'+d.why+'</div>'+
+   (d.ppl?'<div class="ppl"><span class="lb">Named people at ADIPEC - published, no session mapping</span>'+d.ppl+'</div>':'')+
+   (d.ice?'<div class="ice">'+d.ice+'</div>':'')+
+   '<div class="ask">'+d.ask+'</div>'+
+   (d.evt?'<div class="evt"><span class="lb">Where to find them</span>'+d.evt+'</div>':'')+
+   '<div class="fld"><span class="lb">Published route in</span>'+
+      (d.em?'<a href="#" data-withheld="1">'+d.em+'</a>':'<span class="muted">no published contact in hand - pull from the ADIPEC manual or the app</span>')+
+      (d.web?' · <a href="'+d.web+'" target="_blank" rel="noopener">'+d.web.replace(/^https?:\/\//,'')+'</a>':'')+'</div>'+
+   '<div class="track"><label for="st-'+d.id+'">Status</label>'+
+     '<select id="st-'+d.id+'">'+
+       Object.entries(ST).map(([k,v])=>'<option value="'+k+'"'+((cur.s||"none")===k?" selected":"")+'>'+v+'</option>').join("")+
+     '</select>'+
+     '<input type="text" id="nt-'+d.id+'" placeholder="note - who you spoke to, what they said" value="'+(cur.n||"").replace(/"/g,"&quot;")+'"></div>';
+  const sel=document.getElementById("st-"+d.id), nt=document.getElementById("nt-"+d.id);
+  sel.addEventListener("change",()=>{ S[d.id]=Object.assign({},S[d.id],{s:sel.value}); save(); render(); });
+  nt.addEventListener("change",()=>{ S[d.id]=Object.assign({},S[d.id],{n:nt.value}); save(); });
+}
+
+const RCOL=["#3987e5","#fab219","#4fc08d","#d03b3b"];
+function radar(list){
+  const svg=document.getElementById("radar"), tip=document.getElementById("tip");
+  const cx=340, cy=300, R=250, rings=4;
+  let o='<g font-family="-apple-system,Segoe UI,Roboto,sans-serif">';
+  const RR=[0.34,0.58,0.80,1.0];
+  for(let i=1;i<=rings;i++){
+    const rr=R*RR[i-1];
+    o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rr+'" fill="none" stroke="#2c2c2a" stroke-width="1"/>';
+    o+='<text x="'+cx+'" y="'+(cy-rr+13)+'" fill="#6f6e69" font-size="9.5" text-anchor="middle">'+RING[i-1]+'</text>';
+  }
+  for(let s=0;s<4;s++){
+    const a=-Math.PI/2+s*Math.PI/2;
+    o+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a))+'" y2="'+(cy+R*Math.sin(a))+'" stroke="#383835" stroke-width="1"/>';
+  }
+  const lbl=[[cx+R*0.52,cy-R-16,"middle"],[cx+R+10,cy-R*0.06,"start"],[cx+R*0.52,cy+R+24,"middle"],[cx-R-10,cy-R*0.06,"end"]];
+  for(let s=0;s<4;s++){
+    const p=lbl[s];
+    o+='<text x="'+p[0]+'" y="'+p[1]+'" fill="'+RCOL[s]+'" font-size="11.5" font-weight="700" text-anchor="'+p[2]+'">'+SECT[s].replace("&","&amp;")+'</text>';
+    o+='<text x="'+p[0]+'" y="'+(p[1]+13)+'" fill="#898781" font-size="10" text-anchor="'+p[2]+'">'+SECT_SUB[s]+'</text>';
+  }
+  const bysect={0:[],1:[],2:[],3:[]};
+  list.forEach(d=>bysect[d.rd[0]].push(d));
+  const blips=[];
+  Object.keys(bysect).forEach(k=>{
+    const s=+k, arr=bysect[k], n=arr.length;
+    arr.forEach((d,i)=>{
+      const base=-Math.PI/2+s*Math.PI/2, span=Math.PI/2*0.80;
+      const frac=n===1?0.5:(i+0.5)/n;
+      const a=base+span*0.10+span*frac;
+      const rr=R*(RR[d.rd[1]-1]-0.065+((i%3)-1)*0.058);
+      blips.push({d:d,x:cx+rr*Math.cos(a),y:cy+rr*Math.sin(a),c:RCOL[s],up:(i%2===1)});
+    });
+  });
+  blips.forEach(b=>{
+    const rad=4+b.d.rd[2]*1.9, selq=st.sel===b.d.id;
+    o+='<g class="blip" data-id="'+b.d.id+'" tabindex="0">';
+    if(selq) o+='<circle cx="'+b.x+'" cy="'+b.y+'" r="'+(rad+7)+'" fill="none" stroke="#fff" stroke-width="1.5" opacity=".85"/>';
+    if(b.d.warm) o+='<circle cx="'+b.x+'" cy="'+b.y+'" r="'+(rad+4)+'" fill="none" stroke="#4fc08d" stroke-width="1.8"/>';
+    o+='<circle class="dot" cx="'+b.x+'" cy="'+b.y+'" r="'+rad+'" fill="'+b.c+'" fill-opacity="'+(b.d.t==="x"?".35":".85")+'" stroke="'+b.c+'" stroke-width="1.6"/>';
+    if(b.d.short) o+='<text x="'+b.x+'" y="'+(b.up?(b.y-rad-5):(b.y+rad+11))+'" fill="#c3c2b7" font-size="9.5" text-anchor="middle">'+b.d.short.replace(/&(?!amp;)/g,"&amp;")+'</text>';
+    o+='</g>';
+  });
+  o+='</g>';
+  svg.innerHTML=o;
+  svg.querySelectorAll(".blip").forEach(g=>{
+    const d=D.find(x=>x.id===g.dataset.id);
+    g.addEventListener("click",()=>{ st.sel=d.id; render(); });
+    g.addEventListener("mouseenter",ev=>{
+      const r=svg.getBoundingClientRect(), w=ev.currentTarget.getBoundingClientRect();
+      tip.hidden=false;
+      tip.innerHTML='<b>'+d.nm+'</b><span class="r">'+SECT[d.rd[0]]+' · '+RING[d.rd[1]-1]+' · scale '+d.rd[2]+'/5</span><span class="r">'+EVT[d.ev][1]+(d.warm?' · warm introduction':'')+'</span>';
+      tip.style.left=Math.max(4,Math.min(r.width-250,w.left-r.left+12))+"px";
+      tip.style.top=Math.max(4,w.top-r.top-10)+"px";
+    });
+    g.addEventListener("mouseleave",()=>{ tip.hidden=true; });
+  });
+  document.getElementById("leg").innerHTML=
+    SECT.map((s,i)=>'<span class="it"><i class="sw" style="background:'+RCOL[i]+'"></i>'+s.replace("&","&amp;")+'</span>').join("")+
+    '<span class="brk"></span><span class="it"><i class="sw" style="background:transparent;border:2px solid #4fc08d"></i>Green ring = warm introduction in hand</span>'+
+    '<span class="it">Faded blip = competitor, reconnaissance only</span>'+
+    '<span class="it">Blip size = installed base or scope, 1 to 5</span>';
+}
+
+/* ---------------- signal-gap timeline ---------------- */
+let sgapDrawn=false;
+function sgap(){
+  if(sgapDrawn) return; sgapDrawn=true;
+  const svg=document.getElementById("sgap");
+  const pts=[
+    {m:0,  lab:"Jun 2025", t:"ADNOC Gas takes FID on RGD phase one - $5bn", s:"the same release says future phases, “currently in planning”, extend to Habshan and Ruwais"},
+    {m:13, lab:"Jul 2026", t:"$6.2bn FID on the offshore Umm Shaif Gas Cap", s:"a second programme committed before any EPC award is signed"},
+    {m:14, lab:"Aug 2026", t:"Phase two awarded - Wison $3.9bn Habshan, Tecnimont $4.3bn Ruwais", s:"the two locations named fourteen months earlier"},
+    {m:17, lab:"Nov 2026", t:"ADIPEC - both contractors on the floor, packages not yet placed", s:"Wison Hall 12 · 12113 · MAIRE Hall 5 · 5240"}
+  ];
+  const x0=70, x1=620, y=96, span=18;
+  const X=m=>x0+(x1-x0)*m/span;
+  let o='<g font-family="-apple-system,Segoe UI,Roboto,sans-serif">';
+  o+='<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#383835" stroke-width="2"/>';
+  for(let m=0;m<=span;m+=6){
+    o+='<line x1="'+X(m)+'" y1="'+(y-6)+'" x2="'+X(m)+'" y2="'+(y+6)+'" stroke="#4a4a46" stroke-width="1"/>';
+    o+='<text x="'+X(m)+'" y="'+(y+22)+'" fill="#6f6e69" font-size="10" text-anchor="middle">month '+m+'</text>';
+  }
+  o+='<rect x="'+X(0)+'" y="'+(y-30)+'" width="'+(X(14)-X(0))+'" height="18" fill="#3987e5" fill-opacity=".18" rx="4"/>';
+  o+='<text x="'+((X(0)+X(14))/2)+'" y="'+(y-17)+'" fill="#9ec6f5" font-size="11" font-weight="700" text-anchor="middle">14 months of public notice before the award</text>';
+  pts.forEach((p,i)=>{
+    const px=X(p.m), ty=y+56+i*52;
+    o+='<circle cx="'+px+'" cy="'+y+'" r="7" fill="'+(i>=2?"#fab219":"#3987e5")+'" stroke="#1a1a19" stroke-width="2"/>';
+    o+='<line x1="'+px+'" y1="'+(y+9)+'" x2="'+px+'" y2="'+(ty-13)+'" stroke="#4a4a46" stroke-width="1" stroke-dasharray="2 3"/>';
+    const anchor=p.m>11?"end":"start", tx=p.m>11?px+8:px-8;
+    o+='<text x="'+tx+'" y="'+(ty-1)+'" fill="#f0efec" font-size="12" font-weight="650" text-anchor="'+anchor+'">'+p.lab+' - '+p.t+'</text>';
+    o+='<text x="'+tx+'" y="'+(ty+15)+'" fill="#898781" font-size="11" text-anchor="'+anchor+'">'+p.s+'</text>';
+  });
+  o+='</g>';
+  svg.innerHTML=o;
+}
+
+/* ---------------- CSV ---------------- */
+document.getElementById("csv").addEventListener("click",()=>{
+  const q=v=>'"'+String(v==null?"":v).replace(/<[^>]*>/g," ").replace(/\s+/g," ").replace(/"/g,'""').trim()+'"';
+  const head=["Tier","Company","Hall / stand","Stand verified","Exhibiting evidence","Warm route","Country","Role","Timing","Scale 1-5","Fit","Access today","Status","Note"];
+  const rows=vis().map(d=>[TT[d.t][1],d.nm,d.loc,d.vf?"NO - verify in app":"from feed",EVT[d.ev][1],d.warm?"yes":"",d.ct,
+    SECT[d.rd[0]],RING[d.rd[1]-1],d.rd[2],d.fit.split("").map(c=>FT[c]?FT[c][1]:"").join(" / "),
+    d.acc,ST[(S[d.id]&&S[d.id].s)||"none"],(S[d.id]&&S[d.id].n)||""]);
+  const csv=[head,...rows].map(r=>r.map(q).join(",")).join("\r\n");
+  const btn=document.getElementById("csv"), was=btn.textContent;
+  const done=ok=>{ btn.textContent=ok?"✓ Copied - paste into Excel":"Select the text and copy"; setTimeout(()=>{btn.textContent=was;},2600); };
+  function fallback(){
+    const ta=document.createElement("textarea");
+    ta.value=csv; ta.style.cssText="position:fixed;left:0;top:0;width:96%;height:200px;z-index:99";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(true); ta.remove(); }
+    catch(e2){ done(false); setTimeout(()=>ta.remove(),8000); }
+  }
+  try{ navigator.clipboard.writeText(csv).then(()=>done(true)).catch(fallback); }catch(e){ fallback(); }
+});
+document.getElementById("reset").addEventListener("click",()=>{ S={}; save(); render(); });
+
+
+document.getElementById("mails").innerHTML=M.map(m=>
+ '<div class="mail"><div class="mto">'+m.to+'</div><div class="mad">'+m.ad+'</div>'+
+ '<p class="subj">Subject: <b>'+m.s+'</b></p><pre class="body">'+
+ m.b.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre></div>').join("");
+
+render();
+
+</script>
+
+<footer style="margin:30px 18px 50px;padding-top:16px;border-top:1px solid #e2e7ed;font:13px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;color:#6b7b8d">
+Work sample &middot; Fuels24 Inc &middot; <a href="mailto:z@fuels24.com" style="color:#0d7b7b">z@fuels24.com</a> &middot; <a href="https://calendly.com/7989347/30min" style="color:#0d7b7b">book a 30-minute call</a><br>
+Buyer contacts withheld. The full board is delivered with names, roles and verified addresses.
+</footer>
+</body></html>
